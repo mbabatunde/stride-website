@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Self-hosted variable fonts (latin subset), preloaded in index.html. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* Metric-matched fallbacks keep layout steady while the web fonts load (no CLS). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+  ascent-override: 90%;
+}
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial");
+  size-adjust: 102%;
+  ascent-override: 92%;
+}
+
+/*
+ * Design tokens, matched to the iOS app (Theme.swift):
+ * warm paper in light mode, deep ink in dark mode, one cobalt brand color.
+ * Text colors are checked against WCAG 2.2 AA (4.5:1 or better on their backgrounds).
+ */
+:root {
+  --background: #f3f1ec;
+  --surface: #ffffff;
+  --surface-raised: #e7e4dd;
+  --foreground: #121317;
+  --muted-foreground: #4a4b4f; /* 7.9:1 on background */
+  --accent: #2b4bff; /* 5.3:1 on background */
+  --accent-fill: #2b4bff; /* white text on it: 6.0:1 */
+  --on-accent: #ffffff;
+  --border: rgb(18 19 23 / 0.12);
+  --ring: #2b4bff;
+  --dot: rgb(18 19 23 / 0.1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0d10;
+    --surface: #16181d;
+    --surface-raised: #24272e;
+    --foreground: #f4f2ee;
+    --muted-foreground: #b4b2ae; /* 9.4:1 on background */
+    --accent: #8197ff; /* 7.3:1 on background */
+    --accent-fill: #4462ff; /* white text on it: 4.7:1 */
+    --on-accent: #ffffff;
+    --border: rgb(255 255 255 / 0.14);
+    --ring: #8197ff;
+    --dot: rgb(255 255 255 / 0.08);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Bricolage Fallback", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid type scale: grows smoothly from phone to desktop. */
+  --text-hero: clamp(3rem, 1.6rem + 6.4vw, 6.75rem);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.035em;
+  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+
+  --radius-card: 1.75rem;
+  --radius-tile: 1.125rem;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* The dotted paper texture used on the app's Today card. */
+  .dot-grid {
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+}
+
+/* Scroll reveal: content is visible by default and only hidden once JS opts in,
+   so nothing is lost without JavaScript or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.7s var(--ease-out-quint),
+      translate 0.7s var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal][data-visible] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0deg) scale(1.08);
+    }
+    25% {
+      transform: rotate(-7deg) scale(1.08);
+    }
+    75% {
+      transform: rotate(7deg) scale(1.08);
+    }
+  }
+  .wiggle-on-hover:hover,
+  .wiggle-on-hover:focus-visible {
+    animation: wiggle 0.5s var(--ease-spring);
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .js [data-visible] .dot-step {
+    animation: step-in 0.45s var(--ease-spring) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  .js [data-reveal]:not([data-visible]) .dot-step {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
