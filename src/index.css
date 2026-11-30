@@ -1,31 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Self-hosted variable fonts (latin subset), preloaded in index.html. */
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
+/* One standard typeface for the whole site: self-hosted Inter (latin subset), preloaded in index.html. */
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
-/* Metric-matched fallbacks keep layout steady while the web fonts load (no CLS). */
+/* Metric-matched fallback keeps layout steady while the web font loads (no CLS). */
 @font-face {
   font-family: "Inter Fallback";
   src: local("Arial");
   size-adjust: 107%;
   ascent-override: 90%;
-}
-@font-face {
-  font-family: "Bricolage Fallback";
-  src: local("Arial");
-  size-adjust: 102%;
-  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 
 /*
@@ -48,21 +38,20 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0c0d10;
-    --surface: #16181d;
-    --surface-raised: #24272e;
-    --foreground: #f4f2ee;
-    --muted-foreground: #b4b2ae; /* 9.4:1 on background */
-    --accent: #8197ff; /* 7.3:1 on background */
-    --accent-fill: #4462ff; /* white text on it: 4.7:1 */
-    --on-accent: #ffffff;
-    --border: rgb(255 255 255 / 0.14);
-    --ring: #8197ff;
-    --dot: rgb(255 255 255 / 0.08);
-    color-scheme: dark;
-  }
+/* Dark theme: chosen with the switch in the header (light is the default). */
+:root[data-theme="dark"] {
+  --background: #0c0d10;
+  --surface: #16181d;
+  --surface-raised: #24272e;
+  --foreground: #f4f2ee;
+  --muted-foreground: #b4b2ae; /* 9.4:1 on background */
+  --accent: #8197ff; /* 7.3:1 on background */
+  --accent-fill: #4462ff; /* white text on it: 4.7:1 */
+  --on-accent: #ffffff;
+  --border: rgb(255 255 255 / 0.14);
+  --ring: #8197ff;
+  --dot: rgb(255 255 255 / 0.08);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -78,26 +67,39 @@
   --color-ring: var(--ring);
 
   --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Bricolage Fallback", ui-sans-serif, system-ui, sans-serif;
 
-  /* Fluid type scale: grows smoothly from phone to desktop. */
-  --text-hero: clamp(3rem, 1.6rem + 6.4vw, 6.75rem);
-  --text-hero--line-height: 0.95;
+  /* Fluid type scale: grows smoothly from phone to desktop. Restrained sizes, tight tracking on headings. */
+  --text-hero: clamp(2.75rem, 1.9rem + 3.8vw, 4.75rem);
+  --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.035em;
-  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
-  --text-display--line-height: 1.02;
+  --text-display: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+  --text-display--line-height: 1.1;
   --text-display--letter-spacing: -0.03em;
-  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --text-title--line-height: 1.15;
+  --text-title: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-title--line-height: 1.3;
   --text-title--letter-spacing: -0.015em;
-  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  --text-lead--line-height: 1.55;
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
 
-  --radius-card: 1.75rem;
-  --radius-tile: 1.125rem;
+  --radius-card: 1.25rem;
+  --radius-tile: 0.875rem;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Show the screenshot that matches the site's theme. */
+:root:not([data-theme="dark"]) .theme-dark,
+:root[data-theme="dark"] .theme-light {
+  display: none;
+}
+
+/* Theme switch is instant: suspend every transition for the frame the theme changes. */
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+  transition: none !important;
 }
 
 @layer base {
@@ -108,25 +110,24 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
   }
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
-    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p {
@@ -180,7 +181,7 @@
     }
   }
   .animate-float {
-    animation: float 6s ease-in-out infinite;
+    animation: float 4.5s ease-in-out 1 both;
   }
 
   @keyframes wiggle {
@@ -216,6 +217,224 @@
   }
   .js [data-reveal]:not([data-visible]) .dot-step {
     opacity: 0;
+  }
+}
+
+/* ---------- Hero footsteps ---------- */
+
+/* Static and faint by default (no JavaScript, or Reduce Motion): the trail is simply there. */
+.footstep {
+  opacity: 0.22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footsteps {
+    --step-cycle: 8s;
+  }
+  [data-walking] .footsteps {
+    --step-cycle: 4s;
+  }
+  .footstep {
+    opacity: 0;
+    animation: footstep var(--step-cycle) linear infinite;
+    /* Each print lands just after the one before it. */
+    animation-delay: calc(var(--i) * var(--step-cycle) * 0.035);
+  }
+  .footsteps[data-paused] .footstep {
+    animation-play-state: paused;
+  }
+  @keyframes footstep {
+    0% {
+      opacity: 0;
+      scale: 0.7;
+    }
+    3% {
+      opacity: 0.5;
+      scale: 1.08;
+    }
+    6% {
+      opacity: 0.32;
+      scale: 1;
+    }
+    55% {
+      opacity: 0.32;
+    }
+    80%,
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+}
+
+/* ---------- Interactive hero phone ---------- */
+
+/* Stacked app screens (ScreenStack): the new screen fades in over the one it replaces. */
+.screen-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+.screen-layer[data-layer="active"] {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+}
+.screen-layer[data-layer="prev"] {
+  z-index: 1;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .screen-layer[data-layer="active"] {
+    transition:
+      opacity 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+      scale 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  /* Arrives with the faintest settle, like iOS switching tabs. */
+  .screen-layer[data-layer="active"] {
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .screen-layer[data-layer="idle"] {
+    scale: 1.02;
+    transition: opacity 0s 0.45s, scale 0s 0.45s;
+  }
+}
+
+/* Tour descriptions: stacked in one cell; the new one rises in as the old one fades. */
+.tour-copy[data-state="inactive"] {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-copy {
+    transition:
+      opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1) 0.08s,
+      translate 0.5s cubic-bezier(0.32, 0.72, 0, 1) 0.08s;
+  }
+  .tour-copy[data-state="inactive"] {
+    translate: 0 8px;
+    transition:
+      opacity 0.2s ease,
+      translate 0s 0.2s,
+      visibility 0s 0.2s;
+  }
+}
+
+/* Tap targets laid over the screenshot's own buttons. */
+.phone-hit {
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    scale 0.2s var(--ease-out-quint);
+}
+.phone-hit:hover {
+  background-color: rgb(18 19 23 / 0.06);
+}
+:root[data-theme="dark"] .phone-hit:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+.phone-hit:active {
+  scale: 0.96;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walk-card {
+    transition:
+      opacity 0.35s var(--ease-out-quint),
+      translate 0.45s var(--ease-spring);
+    @starting-style {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+}
+
+/* ---------- Badge viewer dialog: animates in and out with @starting-style ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge-dialog,
+  .badge-dialog::backdrop {
+    transition:
+      opacity 0.3s var(--ease-out-quint),
+      scale 0.4s var(--ease-spring),
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .badge-dialog:not([open]),
+  .badge-dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+  .badge-dialog:not([open]) {
+    scale: 0.92;
+  }
+  @starting-style {
+    .badge-dialog[open],
+    .badge-dialog[open]::backdrop {
+      opacity: 0;
+    }
+    .badge-dialog[open] {
+      scale: 0.92;
+    }
+  }
+}
+
+/* ---------- Sliders ---------- */
+
+.range {
+  appearance: none;
+  height: 2.75rem; /* 44px touch target */
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--surface-raised) var(--fill));
+}
+.range::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--surface-raised) var(--fill));
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 2px 6px rgb(18 19 23 / 0.25);
+  transition: scale 0.2s var(--ease-spring);
+}
+.range::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 2px 6px rgb(18 19 23 / 0.25);
+}
+.range:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+
+/* ---------- Small entrances ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .streak-new {
+    animation: step-in 0.5s var(--ease-spring) both !important;
+  }
+  .route-row {
+    transition:
+      opacity 0.3s,
+      translate 0.3s var(--ease-out-quint);
+    @starting-style {
+      opacity: 0;
+      translate: 0 6px;
+    }
   }
 }
 

@@ -1,0 +1,28 @@
+# Stride website: notes for agents
+
+Marketing site for Stride, an iPhone walking app. Static, prerendered React. Live at https://strideios.vercel.app.
+
+## Commands
+
+- `npm run dev`: local dev server
+- `npm run build`: type-check, build, prerender to `dist/` (must pass before any change is done)
+- `npm run typecheck`: TypeScript only
+- `npm run images`: regenerate `public/images` from `assets-src/` (needs the source PNGs)
+
+## Layout
+
+- `src/sections/`: one file per page section (header, hero, features, tour, badges, faq, cta)
+- `src/components/`: shared pieces. `phone-screen.tsx` (screenshots and `ScreenStack`), `interactive-phone.tsx` (hero), `badge-3d.tsx` (three.js, lazy-loaded), `footsteps.tsx`
+- `src/lib/theme.ts`: light/dark theme (light by default, saved choice applied by the inline script in `index.html`)
+- `src/index.css`: design tokens and all custom CSS
+- `scripts/prerender.mjs`: renders the page to static HTML and inlines the stylesheet
+
+## Rules that must hold
+
+- **Lighthouse ~100 on mobile.** No new render-blocking resources; heavy code (three.js) stays behind a dynamic `import()`. Animate only `opacity` and transforms. Images need `width`/`height`, AVIF/WebP and `srcset`.
+- **Accessibility (WCAG 2.2 AA).** 44px touch targets, visible focus, text contrast 4.5:1 in both themes, labels on every control. Looping motion over 5s needs a pause control; everything respects `prefers-reduced-motion`.
+- **Both themes.** Any new colour comes from the CSS variables in `index.css`; screenshots use `ScreenPicture`, which switches with the site theme.
+- **Prerender-safe.** Components must render the same HTML on the server and the client (no `window` during render).
+- **Apple guidelines.** Use the official App Store badge unmodified (black, never animated or rotated, at least 40px tall, quarter-height clear space), one badge per screen-sized section, keep the trademark notice in the footer, and never draw an iPhone around screenshots.
+- **One typeface:** Inter. No second display font.
+- Copy is plain and short. No em dashes in UI text.

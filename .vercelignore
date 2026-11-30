@@ -1,0 +1,8 @@
+# Source artwork: public/images is already generated from it (npm run images).
+assets-src
+node_modules
+dist
+dist-ssr
+tsconfig.tsbuildinfo
+.env.local
+.vercel

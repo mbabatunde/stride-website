@@ -9,9 +9,29 @@
       content="Stride is a walking app for iPhone. Keep a daily streak, find walking routes near you, track cadence and splits, and earn badges for the miles you walk."
     />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
-    <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0C0D10" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f1ec" />
+    <!-- Light by default; apply a saved dark-mode choice before first paint (no flash),
+         and preload the hero screenshot in that theme. Kept tiny and synchronous on purpose. -->
+    <script>
+      (function () {
+        var t = "light";
+        try {
+          if (localStorage.getItem("stride-theme") === "dark") t = "dark";
+        } catch (e) {}
+        var d = document.documentElement;
+        d.dataset.theme = t;
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0c0d10");
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.type = "image/avif";
+        l.fetchPriority = "high";
+        l.href = "/images/screens/today-" + t + "-720.avif";
+        l.setAttribute("imagesrcset", "/images/screens/today-" + t + "-360.avif 360w, /images/screens/today-" + t + "-540.avif 540w, /images/screens/today-" + t + "-720.avif 720w");
+        l.setAttribute("imagesizes", "(min-width: 1024px) 320px, 280px");
+        document.head.appendChild(l);
+      })();
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Stride" />
@@ -28,29 +48,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link
-      rel="preload"
-      as="image"
-      type="image/avif"
-      href="/images/screens/today-light-720.avif"
-      imagesrcset="/images/screens/today-light-360.avif 360w, /images/screens/today-light-720.avif 720w"
-      imagesizes="(min-width: 1024px) 320px, 280px"
-      media="(prefers-color-scheme: light)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      type="image/avif"
-      href="/images/screens/today-dark-720.avif"
-      imagesrcset="/images/screens/today-dark-360.avif 360w, /images/screens/today-dark-720.avif 720w"
-      imagesizes="(min-width: 1024px) 320px, 280px"
-      media="(prefers-color-scheme: dark)"
-      fetchpriority="high"
-    />
-
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

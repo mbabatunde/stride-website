@@ -1,0 +1,57 @@
+# Agentic workflow: Claude Code reviews every pull request against this site's rules (CLAUDE.md):
+# performance, accessibility, both themes, prerender safety, and Apple's App Store guidelines.
+name: Claude PR review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Drafts and pull requests from forks are skipped (forks can't read repository secrets).
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLAUDE_AUTH: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - name: Skip until a Claude key is configured
+        if: env.HAS_CLAUDE_AUTH != 'true'
+        run: echo "::notice::Add ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN as a repository secret to enable reviews."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_CLAUDE_AUTH == 'true'
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        if: env.HAS_CLAUDE_AUTH == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          track_progress: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request for the Stride marketing website. Read CLAUDE.md first; its rules are the bar.
+
+            Look for, in order of importance:
+            1. Bugs: broken interactions, hydration mismatches (anything that renders differently on the server), theme or reduced-motion regressions.
+            2. Performance: new render-blocking resources, large dependencies in the main bundle, images without sizes or modern formats, animations of layout properties.
+            3. Accessibility: missing labels, focus handling, touch targets under 44px, contrast in either theme.
+            4. Apple App Store badge and screenshot guidelines.
+
+            Report only real, specific problems with file and line, using inline comments for each and one short summary comment.
+            If nothing needs changing, say so in one line. Don't comment on style that matches the existing code.
+          claude_args: |
+            --max-turns 20
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"

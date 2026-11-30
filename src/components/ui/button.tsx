@@ -9,14 +9,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-accent-fill text-on-accent shadow-[0_8px_24px_-8px_rgb(43_75_255/0.6)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_rgb(43_75_255/0.7)]",
-        secondary: "bg-surface text-foreground ring-1 ring-border hover:bg-surface-raised",
+          "bg-accent-fill text-on-accent shadow-sm hover:bg-accent-fill/90",
+        secondary: "bg-surface text-foreground shadow-sm ring-1 ring-border hover:bg-surface-raised",
         ghost: "text-foreground hover:bg-surface-raised",
       },
       size: {
-        default: "min-h-11 px-5 text-[0.9375rem]",
+        default: "min-h-11 px-5 text-sm",
         sm: "min-h-11 px-4 text-sm",
-        lg: "min-h-14 px-7 text-base",
+        lg: "min-h-12 px-6 text-base",
       },
     },
     defaultVariants: { variant: "default", size: "default" },

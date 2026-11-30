@@ -20,7 +20,8 @@ async function encode(input, outBase, width) {
 await mkdir(path.join(out, "screens"), { recursive: true });
 for (const file of await readdir(path.join(src, "screens"))) {
   const name = path.parse(file).name;
-  for (const width of [360, 720]) {
+  // 540w covers phones at 1.75–2x, so they don't download the 720w file.
+  for (const width of [360, 540, 720]) {
     await encode(path.join(src, "screens", file), path.join(out, "screens", name), width);
   }
 }
@@ -32,6 +33,8 @@ for (const file of await readdir(path.join(src, "stickers"))) {
   for (const width of [160, 320]) {
     await encode(path.join(src, "stickers", file), path.join(out, "stickers", name), width);
   }
+  // Full-size WebP, used as the texture of the 3D badge viewer.
+  await sharp(path.join(src, "stickers", file)).webp({ quality: 85, effort: 6 }).toFile(path.join(out, "stickers", `${name}-408.webp`));
 }
 
 // App icon, favicons, and the social sharing image.

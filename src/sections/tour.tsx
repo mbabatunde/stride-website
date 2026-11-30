@@ -1,6 +1,9 @@
+import { useRef, useState, type PointerEvent } from "react";
 import { Check } from "lucide-react";
-import { PhoneScreen, type Screen } from "@/components/phone-screen";
+import { phoneFrame, ScreenStack, type Screen } from "@/components/phone-screen";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { GlidePill, useGlideRect } from "@/hooks/use-glide";
+import { cn } from "@/lib/utils";
 
 const screens: { value: Screen; tab: string; title: string; body: string; points: string[]; alt: string }[] = [
   {
@@ -38,52 +41,109 @@ const screens: { value: Screen; tab: string; title: string; body: string; points
 ];
 
 export function Tour() {
+  const [value, setValue] = useState<Screen>("today");
+  const [hovered, setHovered] = useState<Screen | null>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const activeRect = useGlideRect(list, value);
+  const hoverRect = useGlideRect(list, hovered ?? value);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+
+  // On touch screens, swipe the phone sideways to move between tabs.
+  const step = (dir: 1 | -1) => {
+    const i = screens.findIndex((x) => x.value === value);
+    const next = screens[i + dir];
+    if (next) setValue(next.value);
+  };
+  const onPointerDown = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") swipe.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e: PointerEvent) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - start.y) * 1.5) step(dx < 0 ? 1 : -1);
+  };
+
   return (
     <section id="tour" aria-labelledby="tour-title" className="bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div data-reveal className="mx-auto max-w-2xl text-center">
-          <p className="font-semibold text-accent">Take the tour</p>
+          <p className="text-sm font-semibold text-accent">Take the tour</p>
           <h2 id="tour-title" className="mt-3 text-display">
             Four tabs. Everything in reach.
           </h2>
         </div>
 
-        <Tabs defaultValue="today" className="mt-12" data-reveal>
+        <Tabs
+          value={value}
+          onValueChange={(next) => setValue(next as Screen)}
+          className="mt-12 md:mt-16"
+          data-reveal
+        >
           <div className="flex justify-center">
-            <TabsList aria-label="App screens">
+            <TabsList
+              ref={list}
+              aria-label="App screens"
+              // One row on every phone: four equal columns below 640px, a pill-shaped row above.
+              className="relative grid w-full max-w-sm grid-cols-4 sm:inline-flex sm:w-auto sm:max-w-none"
+              onPointerLeave={() => setHovered(null)}
+            >
+              <GlidePill rect={hoverRect} visible={hovered !== null && hovered !== value} className="bg-surface/60" />
+              <GlidePill rect={activeRect} className="bg-surface shadow-sm ring-1 ring-border" />
               {screens.map((s) => (
-                <TabsTrigger key={s.value} value={s.value}>
+                <TabsTrigger
+                  key={s.value}
+                  value={s.value}
+                  data-glide={s.value}
+                  onPointerEnter={() => setHovered(s.value)}
+                  // Until the pill is measured (prerendered HTML), the active tab draws its own background.
+                  className={cn("relative px-2 sm:px-5", activeRect && "data-[state=active]:bg-transparent data-[state=active]:shadow-none")}
+                >
                   {s.tab}
                 </TabsTrigger>
               ))}
             </TabsList>
           </div>
 
-          {screens.map((s) => (
-            <TabsContent
-              key={s.value}
-              value={s.value}
-              className="mt-12 grid items-center gap-12 data-[state=active]:animate-in data-[state=active]:fade-in data-[state=active]:slide-in-from-bottom-4 data-[state=active]:duration-500 motion-reduce:animate-none md:grid-cols-2"
+          <div className="mt-12 grid items-center gap-12 md:mt-16 md:grid-cols-2">
+            {/* One phone for every tab: only what's on its screen changes. */}
+            <div
+              className="mx-auto w-[260px] touch-pan-y select-none sm:w-[300px] md:order-2"
+              onPointerDown={onPointerDown}
+              onPointerUp={onPointerUp}
+              onPointerCancel={() => (swipe.current = null)}
             >
-              <div className="mx-auto w-[260px] sm:w-[300px] md:order-2">
-                <PhoneScreen screen={s.value} alt={s.alt} sizes="300px" />
+              <div className={phoneFrame}>
+                <ScreenStack screens={screens} active={value} sizes="300px" />
               </div>
-              <div className="md:order-1 md:pl-6">
-                <h3 className="text-title">{s.title}</h3>
-                <p className="mt-4 max-w-md text-lead text-muted-foreground">{s.body}</p>
-                <ul className="mt-8 space-y-4">
-                  {s.points.map((point) => (
-                    <li key={point} className="flex items-start gap-3">
-                      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-fill text-on-accent" aria-hidden="true">
-                        <Check className="size-3.5" strokeWidth={3} />
-                      </span>
-                      <span className="font-medium">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </TabsContent>
-          ))}
+            </div>
+
+            {/* All four descriptions share one grid cell and crossfade, so the layout never jumps. */}
+            <div className="grid md:order-1 md:pl-6">
+              {screens.map((s) => (
+                <TabsContent
+                  key={s.value}
+                  value={s.value}
+                  forceMount
+                  className="tour-copy [grid-area:1/1]"
+                >
+                  <h3 className="text-title">{s.title}</h3>
+                  <p className="mt-4 max-w-md text-lead text-muted-foreground">{s.body}</p>
+                  <ul className="mt-8 space-y-4">
+                    {s.points.map((point) => (
+                      <li key={point} className="flex items-start gap-3">
+                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-fill text-on-accent" aria-hidden="true">
+                          <Check className="size-3.5" strokeWidth={3} />
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </TabsContent>
+              ))}
+            </div>
+          </div>
         </Tabs>
       </div>
     </section>

@@ -1,0 +1,60 @@
+# Agentic workflow: when an issue is opened, Claude Code labels it and, if it's a bug report
+# missing details, asks for what's needed (browser, device, light/dark, steps).
+name: Claude issue triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLAUDE_AUTH: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - name: Skip until a Claude key is configured
+        if: env.HAS_CLAUDE_AUTH != 'true'
+        run: echo "::notice::Add ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN as a repository secret to enable triage."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_CLAUDE_AUTH == 'true'
+        with:
+          fetch-depth: 1
+
+      - name: Make sure the triage labels exist
+        if: env.HAS_CLAUDE_AUTH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create bug --color d73a4a --force
+          gh label create enhancement --color a2eeef --force
+          gh label create accessibility --color 5319e7 --force
+          gh label create performance --color fbca04 --force
+          gh label create design --color c5def5 --force
+          gh label create content --color 0e8a16 --force
+          gh label create mobile --color 1d76db --force
+          gh label create needs-info --color ededed --force
+
+      - uses: anthropics/claude-code-action@v1
+        if: env.HAS_CLAUDE_AUTH == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Triage issue #${{ github.event.issue.number }} in ${{ github.repository }}, an issue on the Stride marketing website.
+
+            1. Read the issue with `gh issue view`.
+            2. Apply the labels that fit from: bug, enhancement, accessibility, performance, design, content, mobile.
+               Use `gh issue edit --add-label`. Don't invent new labels.
+            3. If it's a bug report without enough to reproduce it (browser, device or screen width, light or dark mode, steps),
+               add `needs-info` and leave one short, friendly comment asking only for what's missing.
+            4. Otherwise don't comment. Never close the issue.
+          claude_args: |
+            --max-turns 8
+            --allowedTools "Bash(gh issue view:*),Bash(gh issue edit:*),Bash(gh issue comment:*),Bash(gh label list:*),Read,Grep,Glob"

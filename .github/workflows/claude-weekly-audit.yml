@@ -1,0 +1,57 @@
+# Agentic workflow: every Monday, Claude Code builds the site, checks dependencies and the live page,
+# compares the README and CLAUDE.md with the code, and files one issue listing anything that needs attention.
+name: Claude weekly audit
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays, 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLAUDE_AUTH: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - name: Skip until a Claude key is configured
+        if: env.HAS_CLAUDE_AUTH != 'true'
+        run: echo "::notice::Add ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN as a repository secret to enable the audit."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_CLAUDE_AUTH == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_CLAUDE_AUTH == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: env.HAS_CLAUDE_AUTH == 'true'
+
+      - uses: anthropics/claude-code-action@v1
+        if: env.HAS_CLAUDE_AUTH == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Run the weekly health check for the Stride marketing website (${{ github.repository }}). Read CLAUDE.md first.
+
+            1. Run `npm run build` and note any errors or warnings.
+            2. Run `npm outdated` and `npm audit --omit=dev`. Flag security advisories and major-version updates.
+            3. Fetch https://strideios.vercel.app with curl: it should return 200 with `content-type: text/html; charset=utf-8`,
+               and the canonical link should match the live URL.
+            4. Check that README.md and CLAUDE.md still describe the code accurately (commands, file paths, features).
+
+            If anything needs attention, first check `gh issue list --label audit --state open`. If an open audit issue exists,
+            add a comment to it with this week's findings; otherwise create one titled "Weekly audit: <date>" with the label
+            `audit` (create the label if it's missing). List each finding with a suggested fix. If everything is fine, do nothing.
+          claude_args: |
+            --max-turns 25
+            --allowedTools "Bash(npm run build),Bash(npm outdated),Bash(npm audit:*),Bash(curl:*),Bash(gh issue list:*),Bash(gh issue create:*),Bash(gh issue comment:*),Bash(gh label create:*),Read,Grep,Glob"

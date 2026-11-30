@@ -15,7 +15,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group flex min-h-11 flex-1 items-center justify-between gap-6 py-6 text-left font-display text-lg font-semibold tracking-tight sm:text-xl",
+          "group flex min-h-11 flex-1 items-center justify-between gap-6 py-5 text-left text-base font-semibold tracking-tight sm:text-lg",
           className,
         )}
         {...props}
@@ -39,7 +39,7 @@ export function AccordionContent({ className, children, ...props }: React.Compon
       className="overflow-hidden text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none"
       {...props}
     >
-      <div className={cn("max-w-prose pb-6 text-base sm:text-[1.0625rem]", className)}>{children}</div>
+      <div className={cn("max-w-prose pb-6 text-base", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

@@ -3,3 +3,8 @@ dist
 dist-ssr
 .DS_Store
 *.local
+.vercel
+.env*
+
+# TypeScript build cache
+*.tsbuildinfo
