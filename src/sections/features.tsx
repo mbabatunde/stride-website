@@ -168,7 +168,8 @@ function RouteFilter() {
   const shown = sampleRoutes.filter((r) => r.miles >= filter.min && r.miles < filter.max);
   return (
     <div className="w-full">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter routes by length">
+      {/* One row on every phone: a four-column grid below 640px, free-flowing chips above. */}
+      <div className="grid grid-cols-[auto_1fr_1fr_1fr] gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label="Filter routes by length">
         {filters.map((f) => (
           <button
             key={f.label}
@@ -176,7 +177,7 @@ function RouteFilter() {
             aria-pressed={f === filter}
             onClick={() => setFilter(f)}
             className={cn(
-              "min-h-11 rounded-full px-4 text-sm font-semibold transition-[background-color,color,scale] active:scale-95",
+              "min-h-11 rounded-full px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap transition-[background-color,color,scale] active:scale-95 sm:px-4 sm:text-sm",
               f === filter ? "gloss bg-accent-fill text-on-accent" : "bg-surface-raised text-foreground hover:bg-border",
             )}
           >
@@ -270,6 +271,30 @@ function GoalPath() {
   );
 }
 
+/* ---------- Privacy: the facts, as a short list ---------- */
+
+const privacy = [
+  { label: "Walk history", value: "On your iPhone" },
+  { label: "Account", value: "None needed" },
+  { label: "Route search", value: "Apple Maps" },
+];
+
+function PrivacyFacts() {
+  return (
+    <dl className="w-full divide-y rounded-2xl bg-background px-4 text-sm">
+      {privacy.map(({ label, value }) => (
+        <div key={label} className="flex items-center justify-between gap-3 py-3">
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd className="flex items-center gap-1.5 font-semibold text-foreground">
+            <Check className="size-4 text-accent" aria-hidden="true" />
+            {value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /* ---------- Quick actions: press and hold the icon ---------- */
 
 const actions = [
@@ -286,10 +311,11 @@ function QuickActions() {
   useEffect(() => () => clearTimeout(hold.current), []);
 
   return (
-    <div className="relative flex w-full items-end gap-4">
+    // A small Home Screen: it fills the card, so the menu has room to open above the icon.
+    <div className="dot-grid relative flex min-h-44 w-full items-end gap-4 self-stretch rounded-2xl bg-background p-4">
       <span
         aria-hidden="true"
-        className={cn("absolute bottom-5 left-20 text-sm text-muted-foreground transition-opacity", open && "opacity-0")}
+        className={cn("absolute bottom-9 left-24 text-sm text-muted-foreground transition-opacity", open && "opacity-0")}
       >
         Press and hold the icon
       </span>
@@ -341,7 +367,7 @@ export function Features() {
   return (
     <section id="features" aria-labelledby="features-title" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
       <div data-reveal className="max-w-3xl">
-        <p className="text-sm font-semibold text-accent">Everything a daily walker needs</p>
+        <p className="eyebrow">Everything a daily walker needs</p>
         <h2 id="features-title" className="mt-3 text-display">
           Small steps, every day, add up to something big.
         </h2>
@@ -370,7 +396,7 @@ export function Features() {
           Set a daily goal anywhere from half a mile to ten miles. The path on your Today screen fills in as you walk
           toward it.
         </Card>
-        <Card className="md:col-span-2" delay={160} icon={<Lock className="size-5" />} title="Private by design">
+        <Card className="md:col-span-2" delay={160} icon={<Lock className="size-5" />} title="Private by design" visual={<PrivacyFacts />}>
           Your walks are stored on your iPhone. There's no account to create and no sign-up to get started.
         </Card>
         <article
