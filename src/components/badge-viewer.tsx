@@ -54,12 +54,12 @@ export function useBadgeViewer() {
               type="button"
               onClick={() => dialog.current?.close()}
               aria-label="Close"
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent"
+              className="gloss-soft grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent"
             >
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
-          <div className="dot-grid mt-5 aspect-square w-full rounded-3xl bg-background">
+          <div className="mt-3 aspect-square w-full">
             <Suspense
               fallback={
                 <div className="grid size-full place-items-center">

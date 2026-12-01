@@ -1,6 +1,7 @@
 // Turns the source PNGs in assets-src/ into small AVIF/WebP files in public/images/.
 // Run with `npm run images` after replacing a screenshot or sticker.
-import { mkdir, readdir } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
+import { contours } from "d3-contour";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -35,6 +36,72 @@ for (const file of await readdir(path.join(src, "stickers"))) {
   }
   // Full-size WebP, used as the texture of the 3D badge viewer.
   await sharp(path.join(src, "stickers", file)).webp({ quality: 85, effort: 6 }).toFile(path.join(out, "stickers", `${name}-408.webp`));
+  // The outline the 3D viewer extrudes into a solid.
+  await writeFile(path.join(out, "stickers", `${name}-shape.json`), JSON.stringify(await traceShape(path.join(src, "stickers", file))));
+}
+
+/**
+ * Traces a sticker's silhouette (alpha above 50%, which drops the soft drop shadow) into polygons
+ * with holes, in units of the image size centred on 0 with y up, plus the colour along its rim and
+ * whether it is left-right symmetric.
+ */
+async function traceShape(file) {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const alpha = Float64Array.from({ length: w * h }, (_, i) => data[i * 4 + 3] / 255);
+  const [multi] = contours().size([w, h]).thresholds([0.5])(alpha);
+  const ringArea = (r) => Math.abs(r.reduce((s, [x, y], i) => s + x * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * y, 0) / 2);
+  const shapes = multi.coordinates
+    .filter((poly) => ringArea(poly[0]) > 40) // ignore specks
+    .map((poly) =>
+      poly
+        .filter((ring) => ringArea(ring) > 12)
+        .map((ring) => simplify(ring.slice(0, -1), 0.3).flatMap(([x, y]) => [+(x / w - 0.5).toFixed(4), +(0.5 - y / h).toFixed(4)])),
+    );
+
+  // Average colour of opaque pixels within 5px of the edge.
+  let r = 0, g = 0, b = 0, n = 0;
+  const a = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : alpha[y * w + x]);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (a(x, y) < 0.95) continue;
+      if (a(x - 5, y) > 0.5 && a(x + 5, y) > 0.5 && a(x, y - 5) > 0.5 && a(x, y + 5) > 0.5) continue;
+      const i = (y * w + x) * 4;
+      r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+    }
+  const hex = (v) => Math.round(v / n).toString(16).padStart(2, "0");
+
+  // Left-right symmetric shapes (the medals) can show the artwork, mirrored, on the back too.
+  let inside = 0, differ = 0;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const here = a(x, y) > 0.5;
+      inside += here;
+      differ += here !== a(w - 1 - x, y) > 0.5;
+    }
+  return { rim: `#${hex(r)}${hex(g)}${hex(b)}`, symmetric: differ / inside < 0.02, shapes };
+}
+
+/** Ramer–Douglas–Peucker simplification of a closed ring. */
+function simplify(points, tolerance) {
+  const keep = new Uint8Array(points.length);
+  const stack = [[0, points.length - 1]];
+  keep[0] = keep[points.length - 1] = 1;
+  while (stack.length) {
+    const [s, e] = stack.pop();
+    const [x1, y1] = points[s], [x2, y2] = points[e];
+    const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+    let max = 0, at = -1;
+    for (let i = s + 1; i < e; i++) {
+      const d = Math.abs((x2 - x1) * (y1 - points[i][1]) - (x1 - points[i][0]) * (y2 - y1)) / len;
+      if (d > max) [max, at] = [d, i];
+    }
+    if (max > tolerance) {
+      keep[at] = 1;
+      stack.push([s, at], [at, e]);
+    }
+  }
+  return points.filter((_, i) => keep[i]);
 }
 
 // App icon, favicons, and the social sharing image.

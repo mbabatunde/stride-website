@@ -24,7 +24,7 @@ A single, fast page that shows the app working rather than just describing it.
 
 - **Try the app in the hero.** The phone screenshot is interactive: tap its tab bar to switch screens, or start a walk to see a live timer, steps, and distance. Shoe prints walk up the page behind it.
 - **A tour of the four tabs.** One phone stays in place while its screen crossfades between Today, Progress, Routes, and Profile. On phones, swipe the screen to change tabs.
-- **Badges in 3D.** Tap any badge or sticker to open it as a solid 3D object you can drag and flick to spin.
+- **Badges in 3D.** Tap any badge or sticker to open it as a solid, glossy 3D object with a rounded metal edge and studio reflections. It turns slowly on its own; drag or flick it to spin it.
 - **Feature cards you can use.** Log a walk to grow the streak, drag a slider to find your cadence zone or set a goal, filter example routes, answer a walk reminder, and press and hold the app icon for quick actions.
 - **Light and dark mode.** Light by default, with a switch in the header. Every app screenshot on the page changes with it.
 
@@ -49,7 +49,7 @@ npm install
 npm run dev        # local dev server
 npm run build      # type-check, build, and prerender to dist/
 npm run preview    # serve dist/ locally
-npm run images     # regenerate public/images from assets-src/
+npm run images     # regenerate public/images (and the 3D badge outlines) from assets-src/
 ```
 
 `dist/` is a static site. It's deployed to Vercel (see `vercel.json`), but any static host works.
