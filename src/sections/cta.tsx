@@ -1,5 +1,5 @@
 import { AppStoreBadge } from "@/components/app-store-badge";
-import { LogoMark, Wordmark } from "@/components/logo";
+import { AppIcon, Wordmark } from "@/components/logo";
 import { site } from "@/config";
 
 export function FinalCta() {
@@ -9,7 +9,9 @@ export function FinalCta() {
         data-reveal
         className="dot-grid relative overflow-hidden rounded-card bg-surface px-6 py-20 text-center ring-1 ring-border sm:px-12 md:py-28"
       >
-        <LogoMark animated className="mx-auto size-24 sm:size-28" />
+        <div className="cta-icon mx-auto w-fit">
+          <AppIcon size={112} className="shadow-[0_20px_40px_-12px_rgb(43_75_255/0.5)]" />
+        </div>
         <h2 id="cta-title" className="mx-auto mt-8 max-w-3xl text-display">
           Your next walk starts here.
         </h2>

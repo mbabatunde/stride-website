@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { Bell, Check, Flame, Footprints, Lock, MapPin, Palette, Plus, Route, Timer, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeSwitch } from "@/components/theme-toggle";
+import { AppIcon } from "@/components/logo";
 
 function Card({
   icon,
@@ -205,7 +206,7 @@ function ReminderPreview() {
   return (
     <div className="w-full rounded-2xl bg-surface-raised p-4 shadow-sm transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-1 group-hover:scale-[1.02]">
       <div className="flex items-center gap-3">
-        <img src="/images/app-icon-128.webp" width={36} height={36} alt="" className="rounded-[9px]" loading="lazy" />
+        <AppIcon size={36} />
         <div className="min-w-0 flex-1" aria-live="polite">
           <p className="text-sm font-semibold text-foreground">
             {state === "idle" ? "Walk in 10 minutes" : state === "started" ? "Walk started" : "Snoozed"}
@@ -309,11 +310,11 @@ function QuickActions() {
         onClick={() => !held.current && setOpen((o) => !o)}
         onContextMenu={(e) => e.preventDefault()}
         className={cn(
-          "shrink-0 rounded-[22%] transition-transform duration-300 ease-[var(--ease-spring)] select-none active:scale-90",
+          "shrink-0 rounded-[22.4%] transition-transform duration-300 ease-[var(--ease-spring)] select-none active:scale-90",
           open && "scale-105",
         )}
       >
-        <img src="/images/app-icon-128.webp" width={64} height={64} alt="" draggable={false} className="rounded-[22%] shadow-md" />
+        <AppIcon size={64} className="shadow-md" />
       </button>
       <ul
         id={menuId}

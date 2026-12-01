@@ -37,7 +37,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#top" className="-mx-2 rounded-xl px-2 py-1" aria-label="Stride, back to top">
-          <Wordmark />
+          <Wordmark eager />
         </a>
         <nav aria-label="Main" className="relative hidden md:block">
           {/* Positions are measured relative to this nav, the links' offset parent. */}

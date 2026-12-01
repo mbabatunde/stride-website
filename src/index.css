@@ -211,6 +211,16 @@
       transform: scale(1);
     }
   }
+  /* The final call-to-action icon pops in when its card scrolls into view. */
+  .js [data-reveal] .cta-icon {
+    transition:
+      scale 0.7s var(--ease-spring) 0.15s,
+      rotate 0.7s var(--ease-spring) 0.15s;
+  }
+  .js [data-reveal]:not([data-visible]) .cta-icon {
+    scale: 0.6;
+    rotate: -12deg;
+  }
   .js [data-visible] .dot-step {
     animation: step-in 0.45s var(--ease-spring) both;
     animation-delay: calc(var(--i) * 70ms);

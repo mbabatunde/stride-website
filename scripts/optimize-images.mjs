@@ -45,6 +45,10 @@ await sharp(icon).resize(192).png().toFile(path.join(root, "public/icon-192.png"
 await sharp(icon).resize(512).png().toFile(path.join(root, "public/icon-512.png"));
 await encode(icon, path.join(out, "app-icon"), 128);
 await encode(icon, path.join(out, "app-icon"), 256);
+// The app's dark-mode icon, shown on the site in dark mode.
+const darkIcon = path.join(src, "app-icon-dark.png");
+await encode(darkIcon, path.join(out, "app-icon-dark"), 128);
+await encode(darkIcon, path.join(out, "app-icon-dark"), 256);
 
 // 1200x630 Open Graph image: icon and home screen on the brand paper color.
 const shot = await sharp(path.join(src, "screens/today-light.png"))
