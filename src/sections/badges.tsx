@@ -25,7 +25,7 @@ export function Badges() {
   return (
     <section id="badges" aria-labelledby="badges-title" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
       <div data-reveal className="max-w-3xl">
-        <p className="text-sm font-semibold text-accent">Challenges and badges</p>
+        <p className="eyebrow">Challenges and badges</p>
         <h2 id="badges-title" className="mt-3 text-display">
           Eight badges, each minted in its own color.
         </h2>
@@ -67,7 +67,7 @@ export function Badges() {
         ))}
       </ul>
 
-      <div data-reveal className="mt-24 grid items-center md:mt-32 gap-12 overflow-hidden rounded-card bg-accent-fill p-8 text-on-accent sm:p-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div data-reveal className="mt-20 grid items-center gap-12 md:mt-24 overflow-hidden rounded-card bg-accent-fill p-8 text-on-accent sm:p-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <h2 className="text-display">Take your walk to iMessage.</h2>
           <p className="mt-5 max-w-md text-lead text-white/90">

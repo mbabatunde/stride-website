@@ -69,7 +69,7 @@ export function Tour() {
     <section id="tour" aria-labelledby="tour-title" className="bg-surface py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div data-reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold text-accent">Take the tour</p>
+          <p className="eyebrow">Take the tour</p>
           <h2 id="tour-title" className="mt-3 text-display">
             Four tabs. Everything in reach.
           </h2>
@@ -107,15 +107,17 @@ export function Tour() {
           </div>
 
           <div className="mt-12 grid items-center gap-12 md:mt-16 md:grid-cols-2">
-            {/* One phone for every tab: only what's on its screen changes. */}
-            <div
-              className="mx-auto w-[260px] touch-pan-y select-none sm:w-[300px] md:order-2"
-              onPointerDown={onPointerDown}
-              onPointerUp={onPointerUp}
-              onPointerCancel={() => (swipe.current = null)}
-            >
-              <div className={phoneFrame}>
-                <ScreenStack screens={screens} active={value} sizes="300px" />
+            {/* One phone for every tab, on a plain panel: only what's on its screen changes. */}
+            <div className="app-panel px-6 py-10 [--panel:var(--background)] sm:py-14 md:order-2">
+              <div
+                className="mx-auto w-[240px] touch-pan-y select-none sm:w-[280px]"
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
+                onPointerCancel={() => (swipe.current = null)}
+              >
+                <div className={phoneFrame}>
+                  <ScreenStack screens={screens} active={value} sizes="280px" />
+                </div>
               </div>
             </div>
 

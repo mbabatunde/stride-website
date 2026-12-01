@@ -18,7 +18,12 @@ export function App() {
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
+      {/* The page sits on top of the footer, with a rounded bottom edge lifting off it. */}
+      <main
+        id="main"
+        tabIndex={-1}
+        className="relative z-10 rounded-b-[2.5rem] bg-background shadow-[0_24px_48px_-24px_rgb(0_0_0/0.25)] outline-none"
+      >
         <Hero />
         <Features />
         <Tour />

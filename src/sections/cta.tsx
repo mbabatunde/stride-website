@@ -5,10 +5,7 @@ import { site } from "@/config";
 export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 md:pb-32">
-      <div
-        data-reveal
-        className="dot-grid relative overflow-hidden rounded-card bg-surface px-6 py-20 text-center ring-1 ring-border sm:px-12 md:py-28"
-      >
+      <div data-reveal className="app-panel px-6 py-20 text-center sm:px-12 md:py-28">
         <div className="cta-icon mx-auto w-fit">
           <AppIcon size={112} className="shadow-[0_20px_40px_-12px_rgb(43_75_255/0.5)]" />
         </div>
@@ -29,8 +26,8 @@ export function FinalCta() {
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
+    <footer className="footer-ink -mt-10 bg-background pt-10 text-foreground">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <Wordmark />
           <p className="mt-3 text-[0.9375rem] text-muted-foreground">

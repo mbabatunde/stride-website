@@ -27,3 +27,4 @@ Marketing site for Stride, an iPhone walking app. Static, prerendered React. Liv
 - **One typeface:** Inter. No second display font.
 - **Gloss stays subtle.** Use the `gloss` (accent fills), `gloss-soft` (neutral controls) and `gloss-card` (cards) utilities in `index.css` rather than new highlights, and never on the App Store badge.
 - Copy is plain and short. No em dashes in UI text.
+- **Keep backgrounds quiet.** Product shots and the final call to action sit on `.app-panel` (a flat card with the app's dotted paper texture). No decorative art behind them. Section labels use `.eyebrow`. The footer is a dark band in both themes (`.footer-ink` re-points the colour tokens).

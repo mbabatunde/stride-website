@@ -28,7 +28,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 md:pb-32">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div data-reveal>
-          <p className="text-sm font-semibold text-accent">Questions</p>
+          <p className="eyebrow">Questions</p>
           <h2 id="faq-title" className="mt-3 text-display">
             Good to know.
           </h2>
