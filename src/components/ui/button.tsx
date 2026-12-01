@@ -9,8 +9,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-accent-fill text-on-accent shadow-sm hover:bg-accent-fill/90",
-        secondary: "bg-surface text-foreground shadow-sm ring-1 ring-border hover:bg-surface-raised",
+          "gloss bg-accent-fill text-on-accent shadow-sm hover:bg-accent-fill/90",
+        secondary: "gloss-soft bg-surface text-foreground shadow-sm ring-1 ring-border hover:bg-surface-raised",
         ghost: "text-foreground hover:bg-surface-raised",
       },
       size: {

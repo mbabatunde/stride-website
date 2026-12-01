@@ -23,9 +23,9 @@ function Card({
     <article
       data-reveal
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
-      className={cn("group relative flex flex-col overflow-hidden rounded-card bg-surface p-7 shadow-sm ring-1 ring-border sm:p-8", className)}
+      className={cn("gloss-card group relative flex flex-col overflow-hidden rounded-card bg-surface p-7 shadow-sm ring-1 ring-border sm:p-8", className)}
     >
-      <div className="mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
+      <div className="gloss mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
         {icon}
       </div>
       <h3 className="text-title">{title}</h3>
@@ -87,7 +87,7 @@ function StreakDots() {
           aria-pressed={logged}
           className={cn(
             "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-[background-color,color,scale] active:scale-95",
-            logged ? "bg-surface-raised text-foreground" : "bg-accent-fill text-on-accent shadow-sm hover:bg-accent-fill/90",
+            logged ? "bg-surface-raised text-foreground" : "gloss bg-accent-fill text-on-accent shadow-sm hover:bg-accent-fill/90",
           )}
         >
           {logged ? <Check className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
@@ -177,7 +177,7 @@ function RouteFilter() {
             onClick={() => setFilter(f)}
             className={cn(
               "min-h-11 rounded-full px-4 text-sm font-semibold transition-[background-color,color,scale] active:scale-95",
-              f === filter ? "bg-accent-fill text-on-accent" : "bg-surface-raised text-foreground hover:bg-border",
+              f === filter ? "gloss bg-accent-fill text-on-accent" : "bg-surface-raised text-foreground hover:bg-border",
             )}
           >
             {f.label}
@@ -218,15 +218,15 @@ function ReminderPreview() {
       </div>
       {state === "idle" ? (
         <div className="mt-3 grid grid-cols-2 gap-2 text-center text-sm font-semibold">
-          <button type="button" onClick={() => setState("started")} className="min-h-11 rounded-xl bg-surface text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent active:scale-95">
+          <button type="button" onClick={() => setState("started")} className="gloss-soft min-h-11 rounded-xl bg-surface text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent active:scale-95">
             Start walk
           </button>
-          <button type="button" onClick={() => setState("snoozed")} className="min-h-11 rounded-xl bg-surface text-muted-foreground transition-colors hover:text-foreground active:scale-95">
+          <button type="button" onClick={() => setState("snoozed")} className="gloss-soft min-h-11 rounded-xl bg-surface text-muted-foreground transition-colors hover:text-foreground active:scale-95">
             Remind me in 15
           </button>
         </div>
       ) : (
-        <button type="button" onClick={() => setState("idle")} className="mt-3 min-h-11 w-full rounded-xl bg-surface text-sm font-semibold text-accent active:scale-95">
+        <button type="button" onClick={() => setState("idle")} className="gloss-soft mt-3 min-h-11 w-full rounded-xl bg-surface text-sm font-semibold text-accent active:scale-95">
           Show the reminder again
         </button>
       )}
@@ -375,10 +375,10 @@ export function Features() {
         </Card>
         <article
           data-reveal
-          className="grid items-center gap-8 rounded-card bg-surface p-7 shadow-sm ring-1 ring-border sm:p-8 md:col-span-6 md:grid-cols-[1fr_auto]"
+          className="gloss-card grid items-center gap-8 rounded-card bg-surface p-7 shadow-sm ring-1 ring-border sm:p-8 md:col-span-6 md:grid-cols-[1fr_auto]"
         >
           <div>
-            <div className="mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
+            <div className="gloss mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
               <Palette className="size-5" />
             </div>
             <h3 className="text-title">Make it yours</h3>

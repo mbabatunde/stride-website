@@ -7,7 +7,7 @@ Marketing site for Stride, an iPhone walking app. Static, prerendered React. Liv
 - `npm run dev`: local dev server
 - `npm run build`: type-check, build, prerender to `dist/` (must pass before any change is done)
 - `npm run typecheck`: TypeScript only
-- `npm run images`: regenerate `public/images` from `assets-src/` (needs the source PNGs)
+- `npm run images`: regenerate `public/images` from `assets-src/` (needs the source PNGs), including the `*-shape.json` outlines the 3D viewer extrudes
 
 ## Layout
 
@@ -25,4 +25,5 @@ Marketing site for Stride, an iPhone walking app. Static, prerendered React. Liv
 - **Prerender-safe.** Components must render the same HTML on the server and the client (no `window` during render).
 - **Apple guidelines.** Use the official App Store badge unmodified (black, never animated or rotated, at least 40px tall, quarter-height clear space), one badge per screen-sized section, keep the trademark notice in the footer, and never draw an iPhone around screenshots.
 - **One typeface:** Inter. No second display font.
+- **Gloss stays subtle.** Use the `gloss` (accent fills), `gloss-soft` (neutral controls) and `gloss-card` (cards) utilities in `index.css` rather than new highlights, and never on the App Store badge.
 - Copy is plain and short. No em dashes in UI text.

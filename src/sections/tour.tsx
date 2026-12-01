@@ -90,7 +90,7 @@ export function Tour() {
               onPointerLeave={() => setHovered(null)}
             >
               <GlidePill rect={hoverRect} visible={hovered !== null && hovered !== value} className="bg-surface/60" />
-              <GlidePill rect={activeRect} className="bg-surface shadow-sm ring-1 ring-border" />
+              <GlidePill rect={activeRect} className="gloss-soft bg-surface shadow-sm ring-1 ring-border" />
               {screens.map((s) => (
                 <TabsTrigger
                   key={s.value}
@@ -133,7 +133,7 @@ export function Tour() {
                   <ul className="mt-8 space-y-4">
                     {s.points.map((point) => (
                       <li key={point} className="flex items-start gap-3">
-                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-fill text-on-accent" aria-hidden="true">
+                        <span className="gloss mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-fill text-on-accent" aria-hidden="true">
                           <Check className="size-3.5" strokeWidth={3} />
                         </span>
                         <span>{point}</span>

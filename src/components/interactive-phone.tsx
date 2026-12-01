@@ -129,7 +129,7 @@ function WalkCard({ onEnd }: { onEnd: () => void }) {
         onClick={onEnd}
         autoFocus
         className={cn(
-          "mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent-fill text-sm font-semibold text-on-accent",
+          "gloss mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent-fill text-sm font-semibold text-on-accent",
           "transition-transform active:scale-[0.97]",
         )}
       >

@@ -35,6 +35,14 @@
   --border: rgb(18 19 23 / 0.12);
   --ring: #2b4bff;
   --dot: rgb(18 19 23 / 0.1);
+  /* Gloss (see .gloss): sheen strength, where it fades out, and the top-edge highlight. */
+  --gloss-sheen: 0.14;
+  --gloss-fade: 50%;
+  --gloss-edge: 0.24;
+  --gloss-soft-sheen: 0.48;
+  --gloss-soft-shade: 0.024;
+  --gloss-soft-edge: 0.75;
+  --gloss-card-sheen: 0.4;
   color-scheme: light;
 }
 
@@ -51,6 +59,14 @@
   --border: rgb(255 255 255 / 0.14);
   --ring: #8197ff;
   --dot: rgb(255 255 255 / 0.08);
+  /* The sheen fades out above the text, so white on the accent keeps 4.5:1. */
+  --gloss-sheen: 0.11;
+  --gloss-fade: 32%;
+  --gloss-edge: 0.18;
+  --gloss-soft-sheen: 0.036;
+  --gloss-soft-shade: 0.08;
+  --gloss-soft-edge: 0.056;
+  --gloss-card-sheen: 0.028;
   color-scheme: dark;
 }
 
@@ -228,6 +244,46 @@
   .js [data-reveal]:not([data-visible]) .dot-step {
     opacity: 0;
   }
+}
+
+/* ---------- Gloss ----------
+ * A light lacquer for buttons and key surfaces: a sheen across the top, a slight shade at the
+ * bottom, and a hairline highlight on the top edge. Deliberately faint. The box-shadow repeats
+ * Tailwind's shadow and ring stack, so it combines with shadow-* and ring-* on the same element.
+ * Never used on the App Store badge, which must stay unmodified.
+ */
+@utility gloss {
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / var(--gloss-sheen)),
+    rgb(255 255 255 / 0) var(--gloss-fade),
+    rgb(255 255 255 / 0) 60%,
+    rgb(0 0 0 / 0.065)
+  );
+  --tw-inset-shadow: inset 0 1px 0 0 rgb(255 255 255 / var(--gloss-edge)), inset 0 -1px 0 0 rgb(0 0 0 / 0.08);
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+/* The same finish for neutral surfaces (white cards and pills in light mode, ink in dark). */
+@utility gloss-soft {
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / var(--gloss-soft-sheen)),
+    rgb(255 255 255 / 0) 45%,
+    rgb(0 0 0 / 0) 55%,
+    rgb(0 0 0 / var(--gloss-soft-shade))
+  );
+  --tw-inset-shadow: inset 0 1px 0 0 rgb(255 255 255 / var(--gloss-soft-edge));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+
+/* Cards: only a sheen near the top edge, so large surfaces don't look shaded. */
+@utility gloss-card {
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / var(--gloss-card-sheen)), rgb(255 255 255 / 0) 8rem);
+  --tw-inset-shadow: inset 0 1px 0 0 rgb(255 255 255 / var(--gloss-soft-edge));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
 }
 
 /* ---------- Hero footsteps ---------- */

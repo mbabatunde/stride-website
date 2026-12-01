@@ -36,7 +36,7 @@ export function ThemeSwitch() {
     <div role="group" aria-label="Appearance" className="relative inline-grid grid-cols-2 rounded-full bg-surface-raised p-1.5">
       <span
         aria-hidden="true"
-        className="absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-surface shadow-sm ring-1 ring-border"
+        className="gloss-soft absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-surface shadow-sm ring-1 ring-border"
         style={{ translate: theme === "dark" ? "100% 0" : "0 0" }}
       />
       {(["light", "dark"] as const).map((t) => (

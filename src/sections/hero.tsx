@@ -53,7 +53,7 @@ export function Hero() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-pressed={paused}
-        className="absolute bottom-6 left-1/2 inline-flex -translate-x-1/2 lg:right-4 lg:bottom-4 lg:left-auto lg:translate-x-0 min-h-11 items-center gap-2 rounded-full bg-surface/80 px-4 text-sm font-medium text-muted-foreground shadow-sm ring-1 ring-border backdrop-blur transition-colors hover:text-foreground motion-reduce:hidden"
+        className="gloss-soft absolute bottom-6 left-1/2 inline-flex -translate-x-1/2 lg:right-4 lg:bottom-4 lg:left-auto lg:translate-x-0 min-h-11 items-center gap-2 rounded-full bg-surface/80 px-4 text-sm font-medium text-muted-foreground shadow-sm ring-1 ring-border backdrop-blur transition-colors hover:text-foreground motion-reduce:hidden"
       >
         {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
         {paused ? "Play footsteps" : "Pause footsteps"}
