@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Theme } from "@/lib/theme";
 
@@ -75,9 +75,10 @@ export function PhoneScreen({
 }
 
 /**
- * Several screens stacked in one phone frame. Changing `active` fades the new screen in over the
- * old one (which stays fully visible underneath until it's covered), so the device itself never
- * reloads or flashes empty. All layers stay mounted, so each screenshot is fetched only once.
+ * Several screens stacked in one phone frame. Changing `active` crossfades to the new screen, but
+ * only once its image is downloaded and decoded: until then the current screen stays fully on
+ * show, so the phone never flashes empty or pops. The old screen stays underneath until it's
+ * covered, and every layer stays mounted once loaded, so each screenshot is fetched only once.
  */
 export function ScreenStack({
   screens,
@@ -94,19 +95,44 @@ export function ScreenStack({
   /** Mount the other screens (false keeps them unloaded until needed). */
   loadAll?: boolean;
 }) {
-  // Remember the screen we're leaving, so it can stay underneath while the new one fades in.
-  const [state, setState] = useState<{ active: Screen; prev: Screen | null }>({ active, prev: null });
-  if (state.active !== active) setState({ active, prev: state.active });
+  const root = useRef<HTMLDivElement>(null);
+  // `shown` is the screen on display; `prev` stays underneath while it fades in.
+  const [view, setView] = useState<{ shown: Screen; prev: Screen | null }>({ shown: active, prev: null });
+
+  useEffect(() => {
+    if (active === view.shown) return;
+    let cancelled = false;
+    const show = () => !cancelled && setView((v) => (v.shown === active ? v : { shown: active, prev: v.shown }));
+    // The image for the current theme (the other theme's picture is display: none).
+    const img = [...(root.current?.querySelectorAll<HTMLImageElement>(`[data-screen="${active}"] img`) ?? [])].find(
+      (el) => el.getClientRects().length > 0,
+    );
+    const loaded = !img
+      ? Promise.resolve()
+      : img.complete
+        ? img.decode()
+        : new Promise<void>((resolve) => {
+            img.addEventListener("load", () => img.decode().then(resolve, resolve), { once: true });
+            img.addEventListener("error", () => resolve(), { once: true });
+          });
+    // Never hold the switch for long on a slow connection.
+    Promise.race([loaded.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(show);
+    return () => {
+      cancelled = true;
+    };
+  }, [active, view.shown]);
 
   return (
     // Its own stacking context, so the layers' z-index never covers controls laid over the phone.
-    <div className="relative isolate">
+    <div ref={root} className="relative isolate">
       {screens.map((s, i) => {
-        if (i > 0 && !loadAll && s.value !== active) return null;
-        const layer = s.value === active ? "active" : s.value === state.prev ? "prev" : "idle";
+        const needed = s.value === active || s.value === view.shown || s.value === view.prev;
+        if (i > 0 && !loadAll && !needed) return null;
+        const layer = s.value === view.shown ? "active" : s.value === view.prev ? "prev" : "idle";
         return (
           <div
             key={s.value}
+            data-screen={s.value}
             className={cn("screen-layer bg-surface", i === 0 ? "relative" : "absolute inset-0")}
             data-layer={layer}
             aria-hidden={layer !== "active"}

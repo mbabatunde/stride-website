@@ -378,20 +378,17 @@
   opacity: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* A plain crossfade: the status bar and tab bar match on every screen, so only the content
+     appears to change. No scaling, which would make the whole screen look like it reloaded. */
   .screen-layer[data-layer="active"] {
-    transition:
-      opacity 0.45s cubic-bezier(0.32, 0.72, 0, 1),
-      scale 0.6s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  /* Arrives with the faintest settle, like iOS switching tabs. */
-  .screen-layer[data-layer="active"] {
+    transition: opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1);
     @starting-style {
       opacity: 0;
     }
   }
+  /* A screen that's been covered stays visible until the new one has fully faded in. */
   .screen-layer[data-layer="idle"] {
-    scale: 1.02;
-    transition: opacity 0s 0.45s, scale 0s 0.45s;
+    transition: opacity 0s 0.35s;
   }
 }
 

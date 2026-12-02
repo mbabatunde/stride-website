@@ -25,6 +25,25 @@ export function InteractivePhone({ onWalkingChange }: { onWalkingChange?: (walki
   const [walking, setWalking] = useState(false);
   const [touched, setTouched] = useState(false);
 
+  // Also fetch the other screens once the page has loaded and the browser is idle, so the first
+  // tap switches at once. This never competes with the first paint.
+  useEffect(() => {
+    let idle = 0;
+    const warmUp = () => {
+      idle =
+        typeof window.requestIdleCallback === "function"
+          ? window.requestIdleCallback(() => setWarm(true), { timeout: 4000 })
+          : window.setTimeout(() => setWarm(true), 2000);
+    };
+    if (document.readyState === "complete") warmUp();
+    else window.addEventListener("load", warmUp, { once: true });
+    return () => {
+      window.removeEventListener("load", warmUp);
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
+    };
+  }, []);
+
   const startWalk = () => {
     setWalking(true);
     onWalkingChange?.(true);
