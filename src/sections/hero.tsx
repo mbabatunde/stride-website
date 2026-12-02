@@ -39,6 +39,18 @@ export function Hero() {
         <div className="relative mx-auto w-[280px] lg:w-[320px]" data-walking={walking || undefined}>
           <Footsteps paused={paused} />
           <InteractivePhone onWalkingChange={setWalking} />
+          {/* WCAG 2.2.2: motion that loops for more than five seconds needs a way to stop it. Sits centred under the phone. */}
+          <div className="mt-4 flex justify-center motion-reduce:hidden">
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-pressed={paused}
+              className="gloss-soft inline-flex min-h-11 items-center gap-2 rounded-full bg-surface/80 px-4 text-sm font-medium text-muted-foreground shadow-sm ring-1 ring-border backdrop-blur transition-colors hover:text-foreground"
+            >
+              {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+              {paused ? "Play footsteps" : "Pause footsteps"}
+            </button>
+          </div>
           <div aria-hidden="true" className="pointer-events-none absolute -top-8 -left-24 hidden -rotate-12 animate-float sm:block">
             <Sticker name="fun-letsgo" size={150} />
           </div>
@@ -48,16 +60,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* WCAG 2.2.2: motion that loops for more than five seconds needs a way to stop it. */}
-      <button
-        type="button"
-        onClick={() => setPaused((p) => !p)}
-        aria-pressed={paused}
-        className="gloss-soft absolute bottom-6 left-1/2 inline-flex -translate-x-1/2 lg:right-4 lg:bottom-4 lg:left-auto lg:translate-x-0 min-h-11 items-center gap-2 rounded-full bg-surface/80 px-4 text-sm font-medium text-muted-foreground shadow-sm ring-1 ring-border backdrop-blur transition-colors hover:text-foreground motion-reduce:hidden"
-      >
-        {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
-        {paused ? "Play footsteps" : "Pause footsteps"}
-      </button>
     </section>
   );
 }
