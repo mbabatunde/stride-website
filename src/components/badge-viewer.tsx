@@ -54,7 +54,7 @@ export function useBadgeViewer() {
               type="button"
               onClick={() => dialog.current?.close()}
               aria-label="Close"
-              className="gloss-soft grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-raised text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent"
             >
               <X className="size-5" aria-hidden="true" />
             </button>

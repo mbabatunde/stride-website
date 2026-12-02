@@ -23,7 +23,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
         {children}
         <span
           aria-hidden="true"
-          className="gloss-soft grid size-9 shrink-0 place-items-center rounded-full bg-surface-raised text-foreground transition-[transform,background-color,color] duration-300 ease-[var(--ease-spring)] group-hover:bg-accent-fill group-hover:text-on-accent group-data-[state=open]:rotate-45 group-data-[state=open]:bg-accent-fill group-data-[state=open]:text-on-accent"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-raised text-foreground transition-[transform,background-color,color] duration-300 ease-[var(--ease-spring)] group-hover:bg-accent-fill group-hover:text-on-accent group-data-[state=open]:rotate-45 group-data-[state=open]:bg-accent-fill group-data-[state=open]:text-on-accent"
         >
           <Plus className="size-4" strokeWidth={2.5} />
         </span>
