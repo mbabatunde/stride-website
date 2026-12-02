@@ -10,5 +10,6 @@ export const site = {
   appStoreUrl: appStoreId
     ? `https://apps.apple.com/app/id${appStoreId}`
     : "https://apps.apple.com/us/iphone/search?term=Stride",
-  author: { name: "Mark Babatunde", url: "https://markbabatunde.com" },
+  author: { name: "Mark Babatunde", url: "https://markbabatunde.com", github: "https://github.com/mbabatunde" },
+  repoUrl: "https://github.com/mbabatunde/stride-website",
 } as const;

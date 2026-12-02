@@ -304,20 +304,15 @@
 }
 
 /* ---------- Footer ----------
- * A dark band under the page in both themes. It re-points the colour tokens, so everything
- * inside (wordmark, links, muted text) follows. Text is checked at 4.5:1 or better.
+ * No edge: the page background fades into a soft tint of the raised surface colour.
+ * Muted text stays above 4.5:1 on the deepest part of the fade in both themes.
  */
-.footer-ink {
-  --background: #121317;
-  --foreground: #f4f2ee;
-  --muted-foreground: #b4b2ae; /* 8.8:1 on #121317 */
-  --accent: #8197ff; /* 6.9:1 on #121317 */
-  --border: rgb(255 255 255 / 0.14);
-  color-scheme: dark;
-}
-:root[data-theme="dark"] .footer-ink {
-  --background: #1b1d23; /* a step lighter than the page, so the edge still reads */
-  --muted-foreground: #b4b2ae; /* 8.0:1 on #1b1d23 */
+.footer-fade {
+  background: linear-gradient(
+    to bottom,
+    var(--background),
+    color-mix(in srgb, var(--surface-raised) 60%, var(--background)) 70%
+  );
 }
 
 /* ---------- Hero footsteps ---------- */

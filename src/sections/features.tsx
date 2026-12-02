@@ -23,7 +23,7 @@ function Card({
     <article
       data-reveal
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
-      className={cn("gloss-card group relative flex flex-col overflow-hidden rounded-card bg-surface p-7 shadow-sm ring-1 ring-border sm:p-8", className)}
+      className={cn("gloss-card group relative flex flex-col overflow-hidden rounded-card bg-surface p-7 ring-1 ring-border sm:p-8", className)}
     >
       <div className="gloss mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
         {icon}
@@ -168,8 +168,8 @@ function RouteFilter() {
   const shown = sampleRoutes.filter((r) => r.miles >= filter.min && r.miles < filter.max);
   return (
     <div className="w-full">
-      {/* One row on every phone: a four-column grid below 640px, free-flowing chips above. */}
-      <div className="grid grid-cols-[auto_1fr_1fr_1fr] gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label="Filter routes by length">
+      {/* Always one row: a four-column grid while cards are narrow, free-flowing chips on wide screens. */}
+      <div className="grid grid-cols-[auto_1fr_1fr_1fr] gap-1.5 lg:flex lg:flex-wrap lg:gap-2" role="group" aria-label="Filter routes by length">
         {filters.map((f) => (
           <button
             key={f.label}
@@ -177,7 +177,7 @@ function RouteFilter() {
             aria-pressed={f === filter}
             onClick={() => setFilter(f)}
             className={cn(
-              "min-h-11 rounded-full px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap transition-[background-color,color,scale] active:scale-95 sm:px-4 sm:text-sm",
+              "min-h-11 rounded-full px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap transition-[background-color,color,scale] active:scale-95 lg:px-4 lg:text-sm",
               f === filter ? "gloss bg-accent-fill text-on-accent" : "bg-surface-raised text-foreground hover:bg-border",
             )}
           >
@@ -389,19 +389,19 @@ export function Features() {
         <Card className="md:col-span-3" delay={80} icon={<Zap className="size-5" />} title="Start in one press" visual={<QuickActions />}>
           Press and hold the Stride icon on your Home Screen to start a walk, see your badges, or find a route.
         </Card>
-        <Card className="md:col-span-2" icon={<Bell className="size-5" />} title="Plan your walks" visual={<ReminderPreview />}>
+        <Card className="md:col-span-3 xl:col-span-2" icon={<Bell className="size-5" />} title="Plan your walks" visual={<ReminderPreview />}>
           Schedule a walk and get a reminder with a Start walk button right in the notification.
         </Card>
-        <Card className="md:col-span-2" delay={80} icon={<Timer className="size-5" />} title="A goal that fits you" visual={<GoalPath />}>
+        <Card className="md:col-span-3 xl:col-span-2" delay={80} icon={<Timer className="size-5" />} title="A goal that fits you" visual={<GoalPath />}>
           Set a daily goal anywhere from half a mile to ten miles. The path on your Today screen fills in as you walk
           toward it.
         </Card>
-        <Card className="md:col-span-2" delay={160} icon={<Lock className="size-5" />} title="Private by design" visual={<PrivacyFacts />}>
+        <Card className="md:col-span-6 xl:col-span-2" delay={160} icon={<Lock className="size-5" />} title="Private by design" visual={<PrivacyFacts />}>
           Your walks are stored on your iPhone. There's no account to create and no sign-up to get started.
         </Card>
         <article
           data-reveal
-          className="gloss-card grid items-center gap-8 rounded-card bg-surface p-7 shadow-sm ring-1 ring-border sm:p-8 md:col-span-6 md:grid-cols-[1fr_auto]"
+          className="gloss-card grid items-center gap-8 rounded-card bg-surface p-7 ring-1 ring-border sm:p-8 md:col-span-6 md:grid-cols-[1fr_auto]"
         >
           <div>
             <div className="gloss mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
