@@ -78,7 +78,7 @@ export function Tour() {
         <Tabs
           value={value}
           onValueChange={(next) => setValue(next as Screen)}
-          className="mt-12 md:mt-16"
+          className="mt-8 md:mt-10"
           data-reveal
         >
           <div className="flex justify-center">
@@ -106,7 +106,7 @@ export function Tour() {
             </TabsList>
           </div>
 
-          <div className="mt-12 grid items-center gap-12 md:mt-16 md:grid-cols-2">
+          <div className="mt-8 grid items-start gap-10 md:mt-10 md:grid-cols-2">
             {/* One phone for every tab, on a plain panel: only what's on its screen changes. */}
             <div className="app-panel px-6 py-10 [--panel:var(--background)] sm:py-14 md:order-2">
               <div
@@ -122,7 +122,8 @@ export function Tour() {
             </div>
 
             {/* All four descriptions share one grid cell and crossfade, so the layout never jumps. */}
-            <div className="grid md:order-1 md:pl-6">
+            {/* Aligned near the top of the phone panel, so the text reads straight on from the tabs. */}
+            <div className="grid md:order-1 md:pt-14 md:pl-6">
               {screens.map((s) => (
                 <TabsContent
                   key={s.value}
