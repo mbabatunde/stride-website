@@ -19,25 +19,47 @@ export function useBadgeViewer() {
   const [item, setItem] = useState<ViewerItem | null>(null);
   const [open, setOpen] = useState(false);
 
+  // Whether the last input was a pointer (tap or click) rather than the keyboard.
+  const byPointer = useRef(false);
+
   const show = useCallback((next: ViewerItem) => {
     setItem(next);
     setOpen(true);
-    dialog.current?.showModal();
+    const el = dialog.current;
+    if (!el) return;
+    el.showModal();
+    // Focus the dialog itself rather than its first button, so no focus ring appears on opening
+    // (Safari shows one on the close button). Tab still moves to the close button and the badge.
+    el.focus();
   }, []);
 
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
-    const onClose = () => setOpen(false);
+    const onPointer = () => (byPointer.current = true);
+    const onKey = () => (byPointer.current = false);
+    const onClose = () => {
+      setOpen(false);
+      // The browser returns focus to the badge that opened the viewer. Keep that for keyboard
+      // users, but after a tap or click let it go, so the badge isn't left with a ring.
+      if (byPointer.current) requestAnimationFrame(() => (document.activeElement as HTMLElement | null)?.blur());
+    };
+    window.addEventListener("pointerdown", onPointer, true);
+    window.addEventListener("keydown", onKey, true);
     el.addEventListener("close", onClose);
-    return () => el.removeEventListener("close", onClose);
+    return () => {
+      window.removeEventListener("pointerdown", onPointer, true);
+      window.removeEventListener("keydown", onKey, true);
+      el.removeEventListener("close", onClose);
+    };
   }, []);
 
   const viewer = (
     <dialog
       ref={dialog}
       aria-labelledby="badge-viewer-title"
-      className="badge-dialog m-auto w-[min(26rem,calc(100vw-2rem))] rounded-card bg-surface p-0 text-foreground shadow-2xl ring-1 ring-border backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+      tabIndex={-1}
+      className="badge-dialog m-auto outline-none w-[min(26rem,calc(100vw-2rem))] rounded-card bg-surface p-0 text-foreground shadow-2xl ring-1 ring-border backdrop:bg-black/50 backdrop:backdrop-blur-sm"
       // Clicking the backdrop (the dialog element itself, outside the panel) closes it.
       onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
     >

@@ -186,6 +186,8 @@ export default function Badge3D({ name, label, active }: { name: string; label: 
       aria-label={`${label}, in 3D. Drag, or use the arrow keys, to turn it.`}
       tabIndex={0}
       onPointerDown={onPointerDown}
+      // A tap or click spins it without focusing it, so no focus ring appears; the keyboard can still Tab here.
+      onMouseDown={(e) => e.preventDefault()}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
