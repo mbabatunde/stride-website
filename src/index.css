@@ -123,6 +123,8 @@
     border-color: var(--border);
   }
   html {
+    /* No grey or blue flash on tapped controls in mobile browsers; focus rings still show for keyboards. */
+    -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-behavior: smooth;
@@ -261,6 +263,46 @@
   .js [data-reveal]:not([data-visible]) .dot-step {
     opacity: 0;
   }
+  /* A day's walk in the streak card: a quick fade and rise. */
+  .streak-tip {
+    transition:
+      opacity 0.18s ease-out,
+      translate 0.18s var(--ease-out-quint);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  /* The goal path draws itself as its card scrolls in, then follows the goal slider. */
+  .goal-fill {
+    transition: stroke-dashoffset 0.9s var(--ease-out-quint) 0.2s;
+  }
+  .js [data-reveal]:not([data-visible]) .goal-fill {
+    stroke-dashoffset: 100;
+  }
+  .goal-marker {
+    transition:
+      transform 0.5s var(--ease-out-quint),
+      opacity 0.4s ease 0.9s;
+  }
+  .js [data-reveal]:not([data-visible]) .goal-marker {
+    opacity: 0;
+  }
+}
+
+/* ---------- Streak dots: small spheres ----------
+ * A highlight near the top left, the accent colour through the middle and a deeper shade at the
+ * edge, plus a soft shadow underneath, so each dot reads as a little ball. Built from the accent
+ * token, so it follows both themes. (The drop shadow is a filter, leaving box-shadow free for the
+ * ring on the chosen dot.)
+ */
+.dot-sphere {
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in srgb, var(--accent) 75%, white) 0%,
+    var(--accent) 50%,
+    color-mix(in srgb, var(--accent) 88%, black) 100%
+  );
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--accent) 22%, transparent));
 }
 
 /* ---------- Gloss ----------

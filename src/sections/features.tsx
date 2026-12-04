@@ -23,7 +23,7 @@ function Card({
     <article
       data-reveal
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
-      className={cn("gloss-card group relative flex flex-col overflow-hidden rounded-card bg-surface p-7 ring-1 ring-border sm:p-8", className)}
+      className={cn("gloss-card group relative flex flex-col overflow-hidden rounded-card bg-surface p-6 ring-1 ring-border sm:p-8", className)}
     >
       <div className="gloss mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
         {icon}
@@ -61,29 +61,150 @@ const streak = [
   1, 0.8, 1, 1, 1,
 ];
 
+/** The daily goal used across these demos, in miles (the goal card starts here too). */
+const DAILY_GOAL = 3;
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+type Walk = { date: string; miles: number; minutes: number; steps: number };
+
+/**
+ * One walk per dot. Fixed dates (the streak ends Sunday, November 29; "today" is Monday, November 30,
+ * as on the app screenshots), so the server and the browser render the same thing.
+ */
+function walkFor(i: number, amount: number): Walk {
+  const day = new Date(Date.UTC(2026, 10, 29 - (streak.length - 1 - i)));
+  const date = `${WEEKDAYS[day.getUTCDay()]}, ${MONTHS[day.getUTCMonth()]} ${day.getUTCDate()}`;
+  const miles = amount < 1 ? Math.round(amount * DAILY_GOAL * 100) / 100 : DAILY_GOAL + ((i * 37) % 12) / 10;
+  return { date, miles, minutes: Math.round(miles * 18.6), steps: Math.round((miles * 2140) / 10) * 10 };
+}
+const TODAY: Walk = { date: "Mon, Nov 30", miles: 3.13, minutes: 58, steps: 6700 };
+
+const formatTime = (minutes: number) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`);
+
 function StreakDots() {
   const [logged, setLogged] = useState(false);
+  // The dot whose walk is showing: on hover with a mouse, on tap with touch, on focus with the keyboard.
+  const [active, setActive] = useState<number | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const pointer = useRef("");
+  const tipId = useId();
   const days = logged ? [...streak, 1] : streak;
+  const rows = Math.ceil(days.length / 7);
+  const walkAt = (i: number) => (i === streak.length ? TODAY : walkFor(i, streak[i]));
+
+  // Tapping anywhere else, or pressing Escape, closes it.
+  useEffect(() => {
+    if (active === null) return;
+    const onDown = (e: PointerEvent) => !grid.current?.contains(e.target as Node) && setActive(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [active]);
+
+  const walk = active === null ? null : walkAt(active);
+  const pct = walk ? Math.round((walk.miles / DAILY_GOAL) * 100) : 0;
+  const col = active === null ? 0 : active % 7;
+
   return (
     <div className="w-full">
-      <div className="grid max-w-[17rem] grid-cols-7 gap-2" role="img" aria-label={`A grid of ${days.length} dots, one per day walked, all filled in.`}>
-        {days.map((amount, i) => (
-          <span key={i} className="grid aspect-square place-items-center">
-            <span
-              className={cn("dot-step block rounded-full bg-accent", i === streak.length && "streak-new")}
-              style={{ "--i": i * 0.6, width: `${40 + amount * 60}%`, height: `${40 + amount * 60}%` } as CSSProperties}
-            />
-          </span>
-        ))}
+      {/* The dots, centred in the card. */}
+      <div>
+      <div
+        ref={grid}
+        role="group"
+        aria-label="Days walked. Hover over, tap, or focus a day to see that walk."
+        className="relative mx-auto grid max-w-[19rem] grid-cols-7 gap-1"
+        // Leaving the grid (dots and tooltip together) hides it, so the tooltip itself can be hovered.
+        onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
+      >
+        {days.map((amount, i) => {
+          const w = walkAt(i);
+          const isActive = i === active;
+          return (
+            <button
+              key={i}
+              type="button"
+              aria-label={`${w.date}: ${w.miles} miles`}
+              aria-describedby={isActive ? tipId : undefined}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+              // Keyboard focus shows it; a tap or click also focuses, but those are handled by hover and click.
+              onFocus={() => pointer.current === "" && setActive(i)}
+              onPointerDown={(e) => (pointer.current = e.pointerType)}
+              // Touch and pen: a tap shows the walk, and tapping the same dot again hides it.
+              onClick={() => {
+                const tapped = pointer.current !== "" && pointer.current !== "mouse";
+                pointer.current = "";
+                if (tapped) setActive(isActive ? null : i);
+              }}
+              className="group/dot grid aspect-square cursor-pointer place-items-center rounded-full"
+            >
+              <span
+                className={cn(
+                  "dot-step dot-sphere block aspect-square rounded-full transition-[scale,box-shadow] duration-200 group-hover/dot:scale-110",
+                  isActive && "shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--accent)]",
+                  i === streak.length && "streak-new",
+                )}
+                style={{ "--i": i * 0.6, width: `${40 + amount * 50}%`, height: `${40 + amount * 50}%` } as CSSProperties}
+              />
+            </button>
+          );
+        })}
+
+        {/* The walk for the active day, just above its dot (kept inside the card at the edges). */}
+        {walk && active !== null && (
+          <div
+            id={tipId}
+            role="tooltip"
+            className="streak-tip absolute z-10 w-56 rounded-2xl bg-surface p-3 text-sm shadow-lg ring-1 ring-border"
+            style={{
+              bottom: `calc(${((rows - Math.floor(active / 7)) / rows) * 100}% + 0.25rem)`,
+              left: col <= 1 ? 0 : col >= 5 ? "auto" : `${((col + 0.5) / 7) * 100}%`,
+              right: col >= 5 ? 0 : "auto",
+              translate: col <= 1 || col >= 5 ? "0 0" : "-50% 0",
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-semibold text-foreground">{walk.date}</p>
+              <p className={cn("flex items-center gap-1 text-xs font-semibold", pct >= 100 ? "text-accent" : "text-muted-foreground")}>
+                {pct >= 100 && <Check className="size-3.5" aria-hidden="true" />}
+                {pct >= 100 ? "Goal met" : `${pct}% of goal`}
+              </p>
+            </div>
+            <dl className="mt-2 grid grid-cols-3 gap-1.5">
+              {[
+                ["Distance", `${walk.miles} mi`],
+                ["Time", formatTime(walk.minutes)],
+                ["Steps", walk.steps.toLocaleString("en-US")],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-xs text-muted-foreground">{label}</dt>
+                  <dd className="tabular text-[0.8125rem] font-semibold text-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <p className="flex items-center gap-2 text-base font-semibold text-foreground" aria-live="polite">
           <Flame className={cn("size-5 text-accent", logged && "motion-safe:animate-bounce")} aria-hidden="true" />
-          <span className="tabular">{days.length} days</span> and counting
+          <span>
+            <span className="tabular">{days.length}</span> days and counting
+          </span>
         </p>
         <button
           type="button"
-          onClick={() => setLogged((l) => !l)}
+          onClick={() => {
+            setLogged((l) => !l);
+            setActive(null);
+          }}
           aria-pressed={logged}
           className={cn(
             "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-[background-color,color,scale] active:scale-95",
@@ -239,34 +360,90 @@ function ReminderPreview() {
 
 const WALKED = 3.13;
 
+const GOAL_MIN = 0.5;
+const GOAL_MAX = 10;
+
 function GoalPath() {
   const id = useId();
-  const [goal, setGoal] = useState(4);
-  const pct = Math.min(1, WALKED / goal);
+  // Starts at the goal already walked today, so the path fills all the way as the card scrolls in.
+  const [goal, setGoal] = useState(DAILY_GOAL);
+  const done = WALKED >= goal;
+  // The curve uses the slider's own scale, so its end moves with the thumb: a light fill runs to
+  // the goal, and the solid fill shows what's been walked toward it.
+  const at = (miles: number) => ((miles - GOAL_MIN) / (GOAL_MAX - GOAL_MIN)) * 100;
+  const goalAt = at(goal);
+  const walkedAt = at(Math.min(WALKED, goal));
+  const curve = "M8 40 C 60 10, 100 10, 150 38 S 240 66, 292 30";
+  // A marker at the goal, placed along the curve once it can be measured (after the first render).
+  const track = useRef<SVGPathElement>(null);
+  const [marker, setMarker] = useState<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const path = track.current;
+    if (!path) return;
+    const point = path.getPointAtLength((path.getTotalLength() * goalAt) / 100);
+    setMarker({ x: point.x, y: point.y });
+  }, [goalAt]);
   return (
     <div className="w-full">
       <svg viewBox="0 0 300 70" className="w-full overflow-visible" aria-hidden="true">
-        <path d="M8 40 C 60 10, 100 10, 150 38 S 240 66, 292 30" fill="none" stroke="var(--surface-raised)" strokeWidth="8" strokeLinecap="round" />
+        <path ref={track} d={curve} fill="none" stroke="var(--surface-raised)" strokeWidth="8" strokeLinecap="round" />
         <path
-          d="M8 40 C 60 10, 100 10, 150 38 S 240 66, 292 30"
+          d={curve}
+          fill="none"
+          stroke="var(--accent)"
+          strokeOpacity="0.3"
+          strokeWidth="8"
+          strokeLinecap="round"
+          pathLength={100}
+          strokeDasharray="100"
+          strokeDashoffset={100 - goalAt}
+          className="goal-fill"
+        />
+        <path
+          d={curve}
           fill="none"
           stroke="var(--accent)"
           strokeWidth="8"
           strokeLinecap="round"
           pathLength={100}
           strokeDasharray="100"
-          strokeDashoffset={100 - pct * 100}
-          className="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-500 motion-safe:ease-[var(--ease-out-quint)]"
+          strokeDashoffset={100 - walkedAt}
+          // Empty until the card is on screen, then it fills (see .goal-fill in index.css).
+          className="goal-fill"
         />
+        {/* The goal: moves along the curve with the slider. */}
+        {marker && (
+          <circle
+            r="6"
+            cx="0"
+            cy="0"
+            fill="var(--surface)"
+            stroke="var(--accent)"
+            strokeWidth="3"
+            className="goal-marker"
+            style={{ transform: `translate(${marker.x}px, ${marker.y}px)` }}
+          />
+        )}
       </svg>
-      <p className="mt-3 text-sm font-semibold text-foreground" aria-live="polite">
-        <span className="tabular">{WALKED}</span> of <span className="tabular">{goal}</span> mi ·{" "}
-        <span className={cn("tabular", pct >= 1 && "text-accent")}>{pct >= 1 ? "Goal reached" : `${Math.round(pct * 100)}%`}</span>
+      <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-foreground" aria-live="polite">
+        <span>
+          <span className="tabular">{WALKED}</span> of <span className="tabular">{goal}</span> mi ·
+        </span>
+        {done ? (
+          <span className="flex items-center gap-1 text-accent">
+            <Check className="size-4" aria-hidden="true" />
+            Goal completed
+          </span>
+        ) : (
+          <span className="tabular">{Math.round((WALKED / goal) * 100)}%</span>
+        )}
       </p>
       <label htmlFor={id} className="sr-only">
         Daily goal in miles
       </label>
-      <Slider id={id} min={0.5} max={10} step={0.5} value={goal} onChange={setGoal} valueText={`${goal} miles a day`} />
+      <div className="mt-2">
+        <Slider id={id} min={GOAL_MIN} max={GOAL_MAX} step={0.5} value={goal} onChange={setGoal} valueText={`${goal} miles a day`} />
+      </div>
     </div>
   );
 }
@@ -317,13 +494,13 @@ function QuickActions() {
         aria-hidden="true"
         className={cn("absolute bottom-9 left-24 text-sm text-muted-foreground transition-opacity", open && "opacity-0")}
       >
-        Press and hold the icon
+        Tap or press on the icon
       </span>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label="Stride app icon. Press and hold, or click, for quick actions."
+        aria-label="Stride app icon. Tap or press it for quick actions."
         onPointerDown={() => {
           held.current = false;
           hold.current = setTimeout(() => {
@@ -401,7 +578,7 @@ export function Features() {
         </Card>
         <article
           data-reveal
-          className="gloss-card grid items-center gap-8 rounded-card bg-surface p-7 ring-1 ring-border sm:p-8 md:col-span-6 md:grid-cols-[1fr_auto]"
+          className="gloss-card grid items-center gap-8 rounded-card bg-surface p-6 ring-1 ring-border sm:p-8 md:col-span-6 md:grid-cols-[1fr_auto]"
         >
           <div>
             <div className="gloss mb-5 grid size-10 place-items-center rounded-tile bg-accent-fill text-on-accent" aria-hidden="true">
