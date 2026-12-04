@@ -33,7 +33,7 @@ export function Hero() {
               <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">Requires iOS 27.2 or later. Works on iPhone and iPad.</p>
+          <p className="mt-6 text-sm text-muted-foreground">Requires iOS 27 or later. Works on iPhone and iPad.</p>
         </div>
 
         <div className="relative mx-auto w-[280px] lg:w-[320px]" data-walking={walking || undefined}>

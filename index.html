@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>Stride: Walk every day</title>
     <meta
       name="description"
@@ -20,14 +23,26 @@
         } catch (e) {}
         var d = document.documentElement;
         d.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0c0d10");
+        if (t === "dark")
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", "#0c0d10");
         var l = document.createElement("link");
         l.rel = "preload";
         l.as = "image";
         l.type = "image/avif";
         l.fetchPriority = "high";
         l.href = "/images/screens/today-" + t + "-720.avif";
-        l.setAttribute("imagesrcset", "/images/screens/today-" + t + "-360.avif 360w, /images/screens/today-" + t + "-540.avif 540w, /images/screens/today-" + t + "-720.avif 720w");
+        l.setAttribute(
+          "imagesrcset",
+          "/images/screens/today-" +
+            t +
+            "-360.avif 360w, /images/screens/today-" +
+            t +
+            "-540.avif 540w, /images/screens/today-" +
+            t +
+            "-720.avif 720w",
+        );
         l.setAttribute("imagesizes", "(min-width: 1024px) 320px, 280px");
         document.head.appendChild(l);
       })();
@@ -36,7 +51,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Stride" />
     <meta property="og:title" content="Stride: Walk every day" />
-    <meta property="og:description" content="Streaks, routes, and badges for iPhone." />
+    <meta
+      property="og:description"
+      content="Streaks, routes, and badges for iPhone."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -48,16 +66,26 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "MobileApplication",
         "name": "Stride",
-        "operatingSystem": "iOS 27.2 or later",
+        "operatingSystem": "iOS 27 or later",
         "applicationCategory": "HealthApplication",
         "description": "A walking app for iPhone with daily streaks, nearby walking routes, cadence tracking, and badges.",
-        "author": { "@type": "Person", "name": "Mark Babatunde", "url": "https://markbabatunde.com" }
+        "author": {
+          "@type": "Person",
+          "name": "Mark Babatunde",
+          "url": "https://markbabatunde.com"
+        }
       }
     </script>
   </head>

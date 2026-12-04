@@ -8,7 +8,7 @@ Designed and built by **[Mark Babatunde](https://markbabatunde.com)** ([GitHub](
 
 ## The app: Stride
 
-Stride turns a daily walk into a streak worth keeping. It runs on iPhone and iPad (iOS 27.2 or later).
+Stride turns a daily walk into a streak worth keeping. It runs on iPhone and iPad (iOS 27 or later).
 
 - **Daily streaks.** Any recorded walk keeps your streak alive, and an optional streak saver sends one evening reminder on days you haven't walked yet.
 - **Every walk, mapped.** Route, distance, moving time, splits, and cadence, with zones from a stroll to a power walk.
@@ -56,10 +56,10 @@ npm run images     # regenerate public/images (and the 3D badge outlines) from a
 
 ### Settings (`.env`)
 
-| Variable | Purpose |
-| --- | --- |
+| Variable            | Purpose                                                                                                                                                                                                                                       |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `VITE_APP_STORE_ID` | The numeric Apple ID from App Store Connect. The App Store badges and "Get the app" button link to `https://apps.apple.com/app/id<ID>`, and the Smart App Banner turns on. While it's empty, the links open an App Store search for "Stride". |
-| `VITE_SITE_URL` | The public URL, used for the canonical link and social previews. |
+| `VITE_SITE_URL`     | The public URL, used for the canonical link and social previews.                                                                                                                                                                              |
 
 ### Project layout
 
@@ -78,13 +78,13 @@ public/          fonts, generated images, icons
 
 This repo uses AI agents in GitHub Actions, powered by [Claude Code](https://github.com/anthropics/claude-code-action). Each one reads [`CLAUDE.md`](CLAUDE.md), which holds the project's rules (performance budget, accessibility, both themes, prerender safety, and Apple's App Store guidelines).
 
-| Workflow | When it runs | What it does |
-| --- | --- | --- |
-| [Claude (on request)](.github/workflows/claude.yml) | A comment, review, or issue that mentions `@claude` | Answers questions about the code, or makes the requested change on a branch and opens a pull request. Only people with write access can trigger it. |
-| [Claude PR review](.github/workflows/claude-pr-review.yml) | Every pull request | Reviews the change for bugs, performance, accessibility, and App Store guideline problems, with inline comments and a short summary. |
-| [Claude issue triage](.github/workflows/claude-issue-triage.yml) | Every new issue | Adds labels (bug, accessibility, performance, design, mobile, and so on) and asks for missing details on bug reports. |
-| [Claude weekly audit](.github/workflows/claude-weekly-audit.yml) | Mondays, or on demand | Builds the site, checks dependencies and security advisories, checks the live page, and makes sure the docs match the code. Files one issue if anything needs attention. |
-| [CI](.github/workflows/ci.yml) | Every push and pull request | Type-checks and builds the site, including the prerender. No AI involved. |
+| Workflow                                                         | When it runs                                        | What it does                                                                                                                                                             |
+| ---------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Claude (on request)](.github/workflows/claude.yml)              | A comment, review, or issue that mentions `@claude` | Answers questions about the code, or makes the requested change on a branch and opens a pull request. Only people with write access can trigger it.                      |
+| [Claude PR review](.github/workflows/claude-pr-review.yml)       | Every pull request                                  | Reviews the change for bugs, performance, accessibility, and App Store guideline problems, with inline comments and a short summary.                                     |
+| [Claude issue triage](.github/workflows/claude-issue-triage.yml) | Every new issue                                     | Adds labels (bug, accessibility, performance, design, mobile, and so on) and asks for missing details on bug reports.                                                    |
+| [Claude weekly audit](.github/workflows/claude-weekly-audit.yml) | Mondays, or on demand                               | Builds the site, checks dependencies and security advisories, checks the live page, and makes sure the docs match the code. Files one issue if anything needs attention. |
+| [CI](.github/workflows/ci.yml)                                   | Every push and pull request                         | Type-checks and builds the site, including the prerender. No AI involved.                                                                                                |
 
 **To turn the agents on**, add one of these as a repository secret (Settings > Secrets and variables > Actions):
 
