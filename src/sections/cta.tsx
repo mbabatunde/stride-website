@@ -31,6 +31,7 @@ const footerColumns: { title: string; links: { label: string; href: string; exte
       { label: "Tour", href: "#tour" },
       { label: "Badges", href: "#badges" },
       { label: "FAQ", href: "#faq" },
+      { label: "Privacy", href: "/privacy" },
     ],
   },
   {
@@ -51,7 +52,9 @@ const footerColumns: { title: string; links: { label: string; href: string; exte
 ];
 
 /** A light, open footer: the page fades into a soft tint, with columns of links and no hard edges. */
-export function Footer() {
+export function Footer({ onHome = true }: { onHome?: boolean }) {
+  // Off the home page, section links (#…) point back to it.
+  const resolve = (href: string) => (!onHome && href.startsWith("#") ? `/${href}` : href);
   const year = new Date().getFullYear();
   return (
     <footer className="footer-fade">
@@ -71,7 +74,7 @@ export function Footer() {
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <a
-                        href={link.href}
+                        href={resolve(link.href)}
                         {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
                         className="inline-flex min-h-11 items-center text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
                       >

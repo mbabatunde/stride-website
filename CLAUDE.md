@@ -15,7 +15,8 @@ Marketing site for Stride, an iPhone walking app. Static, prerendered React. Liv
 - `src/components/`: shared pieces. `phone-screen.tsx` (screenshots and `ScreenStack`), `interactive-phone.tsx` (hero), `badge-3d.tsx` (three.js, lazy-loaded), `footsteps.tsx`
 - `src/lib/theme.ts`: light/dark theme (light by default, saved choice applied by the inline script in `index.html`)
 - `src/index.css`: design tokens and all custom CSS
-- `scripts/prerender.mjs`: renders the page to static HTML and inlines the stylesheet
+- `src/pages/privacy.tsx`: the privacy policy at `/privacy` (`App` picks the page with `pageFor`). Header and footer section links get a `/` prefix off the home page
+- `scripts/prerender.mjs`: renders `index.html` and `privacy.html` (served at `/privacy` by `cleanUrls` in `vercel.json`) and inlines the stylesheet. Update `privacyUpdated` when the policy changes
 
 ## Rules that must hold
 

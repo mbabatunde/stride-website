@@ -14,7 +14,9 @@ const links = [
   { href: "#faq", label: "FAQ" },
 ];
 
-export function Header() {
+/** Off the home page, section links point back to it. */
+export function Header({ onHome = true }: { onHome?: boolean }) {
+  const base = onHome ? "" : "/";
   const [scrolled, setScrolled] = useState(false);
   const nav = useRef<HTMLUListElement>(null);
   // The pill stays where it last was while hidden, so it glides in from there next time.
@@ -36,7 +38,11 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="-mx-2 rounded-xl px-2 py-1" aria-label="Stride, back to top">
+        <a
+          href={onHome ? "#top" : "/"}
+          className="-mx-2 rounded-xl px-2 py-1"
+          aria-label={onHome ? "Stride, back to top" : "Stride home"}
+        >
           <Wordmark eager />
         </a>
         <nav aria-label="Main" className="relative hidden md:block">
@@ -46,7 +52,7 @@ export function Header() {
             {links.map((link) => (
               <li key={link.href} data-glide={link.href}>
                 <a
-                  href={link.href}
+                  href={base + link.href}
                   onPointerEnter={() => {
                     setHovered(link.href);
                     setLastHovered(link.href);

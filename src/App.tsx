@@ -6,8 +6,16 @@ import { Tour } from "@/sections/tour";
 import { Badges } from "@/sections/badges";
 import { Faq } from "@/sections/faq";
 import { FinalCta, Footer } from "@/sections/cta";
+import { Privacy } from "@/pages/privacy";
 
-export function App() {
+export type Page = "home" | "privacy";
+
+/** Picks the page from a URL path. Shared by the client entry and the prerender. */
+export function pageFor(pathname: string): Page {
+  return pathname.replace(/\.html$/, "").replace(/\/$/, "") === "/privacy" ? "privacy" : "home";
+}
+
+export function App({ page = "home" }: { page?: Page }) {
   useReveal();
   return (
     <>
@@ -17,16 +25,22 @@ export function App() {
       >
         Skip to content
       </a>
-      <Header />
+      <Header onHome={page === "home"} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Features />
-        <Tour />
-        <Badges />
-        <Faq />
-        <FinalCta />
+        {page === "privacy" ? (
+          <Privacy />
+        ) : (
+          <>
+            <Hero />
+            <Features />
+            <Tour />
+            <Badges />
+            <Faq />
+            <FinalCta />
+          </>
+        )}
       </main>
-      <Footer />
+      <Footer onHome={page === "home"} />
     </>
   );
 }

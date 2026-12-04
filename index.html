@@ -14,7 +14,7 @@
     <link rel="canonical" href="%VITE_SITE_URL%/" />
     <meta name="theme-color" content="#f3f1ec" />
     <!-- Light by default; apply a saved dark-mode choice before first paint (no flash),
-         and preload the hero screenshot in that theme. Kept tiny and synchronous on purpose. -->
+         and preload the hero screenshot in that theme (home page only). Kept tiny and synchronous on purpose. -->
     <script>
       (function () {
         var t = "light";
@@ -27,6 +27,7 @@
           document
             .querySelector('meta[name="theme-color"]')
             .setAttribute("content", "#0c0d10");
+        if (/^\/privacy/.test(location.pathname)) return;
         var l = document.createElement("link");
         l.rel = "preload";
         l.as = "image";

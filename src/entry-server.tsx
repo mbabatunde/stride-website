@@ -1,11 +1,11 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { App } from "@/App";
+import { App, type Page } from "@/App";
 
-export function render() {
+export function render(page: Page = "home") {
   return renderToString(
     <StrictMode>
-      <App />
+      <App page={page} />
     </StrictMode>,
   );
 }
