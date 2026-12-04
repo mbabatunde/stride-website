@@ -358,31 +358,25 @@ function ReminderPreview() {
 
 /* ---------- Goal: drag to set it, watch the path fill ---------- */
 
-const WALKED = 3.13;
-
-const GOAL_MIN = 0.5;
-const GOAL_MAX = 10;
-
 function GoalPath() {
   const id = useId();
-  // Starts at the goal already walked today, so the path fills all the way as the card scrolls in.
-  const [goal, setGoal] = useState(DAILY_GOAL);
-  const done = WALKED >= goal;
-  // The curve uses the slider's own scale, so its end moves with the thumb: a light fill runs to
-  // the goal, and the solid fill shows what's been walked toward it.
-  const at = (miles: number) => ((miles - GOAL_MIN) / (GOAL_MAX - GOAL_MIN)) * 100;
-  const goalAt = at(goal);
-  const walkedAt = at(Math.min(WALKED, goal));
+  // Miles walked today toward the fixed daily goal. It starts at the goal, so the path is full and
+  // reads "Goal completed" as the card scrolls in; drag the slider to see it at any point of the walk.
+  const [walked, setWalked] = useState(DAILY_GOAL);
+  const done = walked >= DAILY_GOAL;
+  // The curve and the slider share one scale (0 to the goal), so their fills always match.
+  const filled = (walked / DAILY_GOAL) * 100;
   const curve = "M8 40 C 60 10, 100 10, 150 38 S 240 66, 292 30";
-  // A marker at the goal, placed along the curve once it can be measured (after the first render).
+  // The end of the walk, placed along the curve once it can be measured (after the first render).
   const track = useRef<SVGPathElement>(null);
   const [marker, setMarker] = useState<{ x: number; y: number } | null>(null);
   useEffect(() => {
     const path = track.current;
     if (!path) return;
-    const point = path.getPointAtLength((path.getTotalLength() * goalAt) / 100);
+    const point = path.getPointAtLength((path.getTotalLength() * filled) / 100);
     setMarker({ x: point.x, y: point.y });
-  }, [goalAt]);
+  }, [filled]);
+
   return (
     <div className="w-full">
       <svg viewBox="0 0 300 70" className="w-full overflow-visible" aria-hidden="true">
@@ -391,27 +385,14 @@ function GoalPath() {
           d={curve}
           fill="none"
           stroke="var(--accent)"
-          strokeOpacity="0.3"
           strokeWidth="8"
           strokeLinecap="round"
           pathLength={100}
           strokeDasharray="100"
-          strokeDashoffset={100 - goalAt}
+          strokeDashoffset={100 - filled}
+          // Draws itself once as the card scrolls in, then follows the slider exactly (see .goal-fill).
           className="goal-fill"
         />
-        <path
-          d={curve}
-          fill="none"
-          stroke="var(--accent)"
-          strokeWidth="8"
-          strokeLinecap="round"
-          pathLength={100}
-          strokeDasharray="100"
-          strokeDashoffset={100 - walkedAt}
-          // Empty until the card is on screen, then it fills (see .goal-fill in index.css).
-          className="goal-fill"
-        />
-        {/* The goal: moves along the curve with the slider. */}
         {marker && (
           <circle
             r="6"
@@ -427,7 +408,7 @@ function GoalPath() {
       </svg>
       <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-foreground" aria-live="polite">
         <span>
-          <span className="tabular">{WALKED}</span> of <span className="tabular">{goal}</span> mi ·
+          <span className="tabular">{walked.toFixed(1)}</span> of <span className="tabular">{DAILY_GOAL}</span> mi ·
         </span>
         {done ? (
           <span className="flex items-center gap-1 text-accent">
@@ -435,14 +416,14 @@ function GoalPath() {
             Goal completed
           </span>
         ) : (
-          <span className="tabular">{Math.round((WALKED / goal) * 100)}%</span>
+          <span className="tabular">{Math.round(filled)}%</span>
         )}
       </p>
       <label htmlFor={id} className="sr-only">
-        Daily goal in miles
+        Miles walked today, toward a {DAILY_GOAL} mile goal
       </label>
       <div className="mt-2">
-        <Slider id={id} min={GOAL_MIN} max={GOAL_MAX} step={0.5} value={goal} onChange={setGoal} valueText={`${goal} miles a day`} />
+        <Slider id={id} min={0} max={DAILY_GOAL} step={0.1} value={walked} onChange={setWalked} valueText={`${walked.toFixed(1)} of ${DAILY_GOAL} miles`} />
       </div>
     </div>
   );

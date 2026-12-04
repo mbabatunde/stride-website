@@ -273,18 +273,28 @@
     }
   }
   /* The goal path draws itself as its card scrolls in, then follows the goal slider. */
-  .goal-fill {
-    transition: stroke-dashoffset 0.9s var(--ease-out-quint) 0.2s;
+  /* Drawn once as the card scrolls in; afterwards no transition, so it moves exactly with the slider. */
+  [data-visible] .goal-fill {
+    animation: goal-draw 1s var(--ease-out-quint) 0.2s backwards;
   }
   .js [data-reveal]:not([data-visible]) .goal-fill {
     stroke-dashoffset: 100;
   }
-  .goal-marker {
-    transition:
-      transform 0.5s var(--ease-out-quint),
-      opacity 0.4s ease 0.9s;
+  [data-visible] .goal-marker {
+    animation: goal-marker-in 0.4s ease 1s backwards;
   }
   .js [data-reveal]:not([data-visible]) .goal-marker {
+    opacity: 0;
+  }
+}
+
+@keyframes goal-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes goal-marker-in {
+  from {
     opacity: 0;
   }
 }
