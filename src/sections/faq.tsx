@@ -2,20 +2,20 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const faqs = [
   {
-    q: "Which devices does Stride work on?",
-    a: "Stride runs on iPhone and iPad with iOS 27.2 or later. Stride's iMessage stickers come along with it.",
+    q: "Which devices does Striding work on?",
+    a: "Striding runs on iPhone and iPad with iOS 27.2 or later. Striding's iMessage stickers come along with it.",
   },
   {
     q: "Where is my walking data stored?",
-    a: "On your device. Stride doesn't need an account, and your walk history stays on your iPhone. Route search uses Apple Maps to find trails and parks near you.",
+    a: "On your device. Striding doesn't need an account, and your walk history stays on your iPhone. Route search uses Apple Maps to find trails and parks near you.",
   },
   {
-    q: "What permissions does Stride ask for?",
+    q: "What permissions does Striding ask for?",
     a: "Location, to map your walks and find routes near you, and Motion & Fitness, to count your steps and measure your cadence. Notifications are optional and only used for reminders you turn on.",
   },
   {
     q: "What happens if I forget to walk one day?",
-    a: "Turn on the streak saver and Stride sends a single evening reminder, only on days you haven't walked yet. Any recorded walk keeps your streak going.",
+    a: "Turn on the streak saver and Striding sends a single evening reminder, only on days you haven't walked yet. Any recorded walk keeps your streak going.",
   },
   {
     q: "How do challenges work?",

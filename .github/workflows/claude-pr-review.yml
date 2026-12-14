@@ -42,7 +42,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
 
-            Review this pull request for the Stride marketing website. Read CLAUDE.md first; its rules are the bar.
+            Review this pull request for the Striding marketing website. Read CLAUDE.md first; its rules are the bar.
 
             Look for, in order of importance:
             1. Bugs: broken interactions, hydration mismatches (anything that renders differently on the server), theme or reduced-motion regressions.

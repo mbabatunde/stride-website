@@ -7,7 +7,7 @@ const tabs: { value: Screen; label: string; alt: string }[] = [
   {
     value: "today",
     label: "Today",
-    alt: "Stride's Today screen: 3.13 miles walked, goal reached, a 23-day streak, and 6,700 steps.",
+    alt: "Striding's Today screen: 3.13 miles walked, goal reached, a 23-day streak, and 6,700 steps.",
   },
   { value: "activity", label: "Progress", alt: "Progress screen: 6.9 miles this week shown as daily bars, with recent walks." },
   { value: "routes", label: "Routes", alt: "Routes screen: a map with nearby trails, length filters, and a list of parks." },

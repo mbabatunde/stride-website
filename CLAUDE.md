@@ -1,6 +1,6 @@
-# Stride website: notes for agents
+# Striding website: notes for agents
 
-Marketing site for Stride, an iPhone walking app. Static, prerendered React. Live at https://strideios.vercel.app.
+Marketing site for Striding, an iPhone walking app. Static, prerendered React. Live at https://strideios.vercel.app.
 
 ## Commands
 

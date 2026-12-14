@@ -13,7 +13,7 @@ export function FinalCta() {
           Your next walk starts here.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lead text-muted-foreground">
-          Download Stride, set a daily goal, and take the first step on your streak today.
+          Download Striding, set a daily goal, and take the first step on your streak today.
         </p>
         <div className="mt-10 flex justify-center">
           <AppStoreBadge height={60} />
@@ -25,7 +25,7 @@ export function FinalCta() {
 
 const footerColumns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
   {
-    title: "Stride",
+    title: "Striding",
     links: [
       { label: "Features", href: "#features" },
       { label: "Tour", href: "#tour" },

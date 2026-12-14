@@ -41,7 +41,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
         <a
           href={onHome ? "#top" : "/"}
           className="-mx-2 rounded-xl px-2 py-1"
-          aria-label={onHome ? "Stride, back to top" : "Stride home"}
+          aria-label={onHome ? "Striding, back to top" : "Striding home"}
         >
           <Wordmark eager />
         </a>

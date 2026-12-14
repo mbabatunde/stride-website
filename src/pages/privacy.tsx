@@ -32,7 +32,7 @@ export function Privacy() {
       <p className="eyebrow">Privacy</p>
       <h1 className="mt-3 text-display font-semibold">Privacy policy</h1>
       <p className="mt-5 text-lead text-muted-foreground">
-        Stride is built to keep your walks private. This page explains what the app and this website store, where it
+        Striding is built to keep your walks private. This page explains what the app and this website store, where it
         lives, and how to delete it.
       </p>
       <p className="mt-4 text-sm text-muted-foreground">
@@ -52,8 +52,8 @@ export function Privacy() {
       </div>
 
       <div className="mt-14 space-y-10">
-        <Section id="stored" title="What Stride stores">
-          <p>Stride keeps the things you create in the app:</p>
+        <Section id="stored" title="What Striding stores">
+          <p>Striding keeps the things you create in the app:</p>
           <ul>
             <li>Walks you record: the route, distance, time, steps, cadence, and splits.</li>
             <li>Routes you save, walks you plan, and the reminders you set.</li>
@@ -62,7 +62,7 @@ export function Privacy() {
             <li>Your settings, such as your daily goal and appearance.</li>
           </ul>
           <p>
-            This data is stored on your device. If iCloud is turned on for Stride, it also syncs through your private
+            This data is stored on your device. If iCloud is turned on for Striding, it also syncs through your private
             iCloud account so it appears on your other devices. Apple stores that copy, and the developer can't see or
             access it.
           </p>
@@ -81,12 +81,12 @@ export function Privacy() {
               your device.
             </li>
           </ul>
-          <p>You can change any of these at any time in the Settings app. Stride still works without them, with fewer features.</p>
+          <p>You can change any of these at any time in the Settings app. Striding still works without them, with fewer features.</p>
         </Section>
 
         <Section id="apple" title="Services from Apple">
           <p>
-            Stride uses a few Apple services. When you search for routes, the area around you is sent to Apple Maps to
+            Striding uses a few Apple services. When you search for routes, the area around you is sent to Apple Maps to
             find trails and parks. iCloud sync, Maps, the App Store, and TestFlight are covered by{" "}
             <a href="https://www.apple.com/legal/privacy/" className={link}>
               Apple's privacy policy
@@ -102,17 +102,17 @@ export function Privacy() {
 
         <Section id="sharing" title="Sharing">
           <p>
-            Stride only shares something when you do: a walk or a badge sent from the share sheet, or a sticker in
-            iMessage. Stride has no ads, no third-party analytics, and doesn't track you across apps or websites. Your
+            Striding only shares something when you do: a walk or a badge sent from the share sheet, or a sticker in
+            iMessage. Striding has no ads, no third-party analytics, and doesn't track you across apps or websites. Your
             data is never sold.
           </p>
         </Section>
 
         <Section id="delete" title="Deleting your data">
           <p>
-            You can delete a walk, a planned walk, a saved route, or a weight entry in the app. Deleting Stride removes
+            You can delete a walk, a planned walk, a saved route, or a weight entry in the app. Deleting Striding removes
             its data from that device. To remove the iCloud copy too, open Settings, tap your name, then iCloud, and
-            delete Stride's data from your iCloud storage.
+            delete Striding's data from your iCloud storage.
           </p>
         </Section>
 
@@ -125,7 +125,7 @@ export function Privacy() {
         </Section>
 
         <Section id="children" title="Children">
-          <p>Stride doesn't collect personal information from anyone, including children.</p>
+          <p>Striding doesn't collect personal information from anyone, including children.</p>
         </Section>
 
         <Section id="changes" title="Changes">

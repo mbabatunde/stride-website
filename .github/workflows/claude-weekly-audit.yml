@@ -41,7 +41,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           prompt: |
-            Run the weekly health check for the Stride marketing website (${{ github.repository }}). Read CLAUDE.md first.
+            Run the weekly health check for the Striding marketing website (${{ github.repository }}). Read CLAUDE.md first.
 
             1. Run `npm run build` and note any errors or warnings.
             2. Run `npm outdated` and `npm audit --omit=dev`. Flag security advisories and major-version updates.

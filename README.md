@@ -1,14 +1,14 @@
-# Stride website
+# Striding website
 
-The marketing website for **Stride**, a walking app for iPhone.
+The marketing website for **Striding**, a walking app for iPhone.
 
 **Live site:** [strideios.vercel.app](https://strideios.vercel.app)
 
 Designed and built by **[Mark Babatunde](https://markbabatunde.com)** ([GitHub](https://github.com/mbabatunde)).
 
-## The app: Stride
+## The app: Striding
 
-Stride turns a daily walk into a streak worth keeping. It runs on iPhone and iPad (iOS 27 or later).
+Striding turns a daily walk into a streak worth keeping. It runs on iPhone and iPad (iOS 27 or later).
 
 - **Daily streaks.** Any recorded walk keeps your streak alive, and an optional streak saver sends one evening reminder on days you haven't walked yet.
 - **Every walk, mapped.** Route, distance, moving time, splits, and cadence, with zones from a stroll to a power walk.
@@ -58,7 +58,7 @@ npm run images     # regenerate public/images (and the 3D badge outlines) from a
 
 | Variable            | Purpose                                                                                                                                                                                                                                       |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_APP_STORE_ID` | The numeric Apple ID from App Store Connect. The App Store badges and "Get the app" button link to `https://apps.apple.com/app/id<ID>`, and the Smart App Banner turns on. While it's empty, the links open an App Store search for "Stride". |
+| `VITE_APP_STORE_ID` | The numeric Apple ID from App Store Connect. The App Store badges and "Get the app" button link to `https://apps.apple.com/app/id<ID>`, and the Smart App Banner turns on. While it's empty, the links open an App Store search for "Striding". |
 | `VITE_SITE_URL`     | The public URL, used for the canonical link and social previews.                                                                                                                                                                              |
 
 ### Project layout
@@ -103,7 +103,7 @@ Until a secret is added, the agent workflows skip themselves instead of failing.
 
 ## Credits
 
-Stride and this website are designed and built by **Mark Babatunde**. See [markbabatunde.com](https://markbabatunde.com) and [github.com/mbabatunde](https://github.com/mbabatunde).
+Striding and this website are designed and built by **Mark Babatunde**. See [markbabatunde.com](https://markbabatunde.com) and [github.com/mbabatunde](https://github.com/mbabatunde).
 
 Apple, the Apple logo, iPhone, iPad, iMessage, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.
 

@@ -26,7 +26,7 @@ const screens: { value: Screen; tab: string; title: string; body: string; points
     value: "routes",
     tab: "Routes",
     title: "Somewhere new to walk",
-    body: "Stride searches for trails, parks, and preserves around you and sorts them by distance.",
+    body: "Striding searches for trails, parks, and preserves around you and sorts them by distance.",
     points: ["Map of nearby routes", "Filter by length, from 5 to 100 miles", "Walking directions to the start"],
     alt: "Routes screen: a map with nearby trails, length filters, and a list of parks and trailheads.",
   },

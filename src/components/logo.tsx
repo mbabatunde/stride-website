@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Stride's app icon (the walker on blue). Follows the site's light/dark switch, like the app's own
+ * Striding's app icon (the walker on blue). Follows the site's light/dark switch, like the app's own
  * dark-mode icon: both versions are in the HTML and CSS shows the one for the current theme.
  */
 export function AppIcon({
@@ -48,7 +48,7 @@ export function Wordmark({ className, eager = false }: { className?: string; eag
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <AppIcon size={30} eager={eager} className="shadow-sm" />
-      <span className="text-xl font-semibold tracking-tight text-foreground">stride</span>
+      <span className="text-xl font-semibold tracking-tight text-foreground">striding</span>
     </span>
   );
 }

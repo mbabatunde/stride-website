@@ -47,7 +47,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           prompt: |
-            Triage issue #${{ github.event.issue.number }} in ${{ github.repository }}, an issue on the Stride marketing website.
+            Triage issue #${{ github.event.issue.number }} in ${{ github.repository }}, an issue on the Striding marketing website.
 
             1. Read the issue with `gh issue view`.
             2. Apply the labels that fit from: bug, enhancement, accessibility, performance, design, content, mobile.

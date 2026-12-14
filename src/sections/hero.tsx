@@ -20,7 +20,7 @@ export function Hero() {
             Walk every <span className="text-accent">day.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lead text-muted-foreground">
-            Stride turns your daily walk into a streak worth keeping. Record every walk, find trails near you, and earn
+            Striding turns your daily walk into a streak worth keeping. Record every walk, find trails near you, and earn
             badges for the miles you put in.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6">

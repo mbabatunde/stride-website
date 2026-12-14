@@ -19,8 +19,8 @@ console.log("Prerendered dist/index.html");
 
 // /privacy (Vercel's cleanUrls serves privacy.html there): same shell, its own title, description and URLs.
 const privacy = {
-  title: "Privacy policy: Stride",
-  description: "How Stride handles your data: no account, no ads or tracking, and your walks stay on your devices and in your own iCloud.",
+  title: "Privacy policy: Striding",
+  description: "How Striding handles your data: no account, no ads or tracking, and your walks stay on your devices and in your own iCloud.",
 };
 let privacyHtml = template
   .replace(/<title>[^<]*<\/title>/, `<title>${privacy.title}</title>`)

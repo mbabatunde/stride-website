@@ -71,7 +71,7 @@ export function Badges() {
         <div>
           <h2 className="text-display">Take your walk to iMessage.</h2>
           <p className="mt-5 max-w-md text-lead text-white/90">
-            Stride comes with 20 stickers, every badge plus a few walking phrases. Tap one to send it, or drag it onto a
+            Striding comes with 20 stickers, every badge plus a few walking phrases. Tap one to send it, or drag it onto a
             message bubble.
           </p>
           <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white/90">
@@ -79,7 +79,7 @@ export function Badges() {
             Tap a sticker to spin it
           </p>
         </div>
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="A few of Stride's iMessage stickers">
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4" aria-label="A few of Striding's iMessage stickers">
           {stickers.map((name, i) => (
             <li key={name} style={{ rotate: `${((i * 37) % 13) - 6}deg` }}>
               <button

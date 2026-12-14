@@ -481,7 +481,7 @@ function QuickActions() {
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label="Stride app icon. Tap or press it for quick actions."
+        aria-label="Striding app icon. Tap or press it for quick actions."
         onPointerDown={() => {
           held.current = false;
           hold.current = setTimeout(() => {
@@ -534,18 +534,18 @@ export function Features() {
 
       <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-6">
         <Card className="md:col-span-3" icon={<Flame className="size-5" />} title="A streak worth protecting" visual={<StreakDots />}>
-          Any recorded walk keeps your streak alive. Turn on the streak saver and Stride sends one evening nudge, only on
+          Any recorded walk keeps your streak alive. Turn on the streak saver and Striding sends one evening nudge, only on
           days you haven't walked yet.
         </Card>
         <Card className="md:col-span-3" delay={80} icon={<Footprints className="size-5" />} title="Every walk, mapped" visual={<CadenceZones />}>
-          Stride maps your route and records distance, moving time, splits, and cadence, so you can see when you're
+          Striding maps your route and records distance, moving time, splits, and cadence, so you can see when you're
           strolling and when you're powering along.
         </Card>
         <Card className="md:col-span-3" icon={<Route className="size-5" />} title="Routes near you" visual={<RouteFilter />}>
           Find trails, parks, and greenways nearby, filter them by length, and get walking directions to the start.
         </Card>
         <Card className="md:col-span-3" delay={80} icon={<Zap className="size-5" />} title="Start in one press" visual={<QuickActions />}>
-          Press and hold the Stride icon on your Home Screen to start a walk, see your badges, or find a route.
+          Press and hold the Striding icon on your Home Screen to start a walk, see your badges, or find a route.
         </Card>
         <Card className="md:col-span-3 xl:col-span-2" icon={<Bell className="size-5" />} title="Plan your walks" visual={<ReminderPreview />}>
           Schedule a walk and get a reminder with a Start walk button right in the notification.
