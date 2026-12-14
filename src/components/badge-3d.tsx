@@ -140,9 +140,23 @@ function Medallion({ name, spin }: { name: string; spin: RefObject<Spin> }) {
   );
 }
 
-export default function Badge3D({ name, label, active }: { name: string; label: string; active: boolean }) {
+export default function Badge3D({
+  name,
+  label,
+  active,
+  paused = false,
+}: {
+  name: string;
+  label: string;
+  active: boolean;
+  /** Stops the slow turn (WCAG 2.2.2); dragging and the arrow keys still work. */
+  paused?: boolean;
+}) {
   const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const spin = useRef<Spin>({ rotX: TILT, rotY: -0.5, vel: 0, dir: 1, dragging: false, auto: !reduced });
+  const spin = useRef<Spin>({ rotX: TILT, rotY: -0.5, vel: 0, dir: 1, dragging: false, auto: !reduced && !paused });
+  useEffect(() => {
+    spin.current.auto = !reduced && !paused;
+  }, [reduced, paused]);
   const last = useRef({ x: 0, y: 0, t: 0 });
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {

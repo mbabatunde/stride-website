@@ -325,6 +325,18 @@ function RouteFilter() {
 
 function ReminderPreview() {
   const [state, setState] = useState<"idle" | "started" | "snoozed">("idle");
+  // Each choice swaps the buttons, so focus moves to whichever button takes the pressed one's place.
+  const actions = useRef<HTMLDivElement>(null);
+  const changed = useRef(false);
+  const choose = (next: typeof state) => {
+    changed.current = true;
+    setState(next);
+  };
+  useEffect(() => {
+    if (!changed.current) return;
+    changed.current = false;
+    actions.current?.querySelector("button")?.focus();
+  }, [state]);
   return (
     <div className="w-full rounded-2xl bg-surface-raised p-4 shadow-sm transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-1 group-hover:scale-[1.02]">
       <div className="flex items-center gap-3">
@@ -338,20 +350,22 @@ function ReminderPreview() {
           </p>
         </div>
       </div>
-      {state === "idle" ? (
-        <div className="mt-3 grid grid-cols-2 gap-2 text-center text-sm font-semibold">
-          <button type="button" onClick={() => setState("started")} className="gloss-soft min-h-11 rounded-xl bg-surface text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent active:scale-95">
-            Start walk
+      <div ref={actions}>
+        {state === "idle" ? (
+          <div className="mt-3 grid grid-cols-2 gap-2 text-center text-sm font-semibold">
+            <button type="button" onClick={() => choose("started")} className="gloss-soft min-h-11 rounded-xl bg-surface text-foreground transition-colors hover:bg-accent-fill hover:text-on-accent active:scale-95">
+              Start walk
+            </button>
+            <button type="button" onClick={() => choose("snoozed")} className="gloss-soft min-h-11 rounded-xl bg-surface text-muted-foreground transition-colors hover:text-foreground active:scale-95">
+              Remind me in 15
+            </button>
+          </div>
+        ) : (
+          <button type="button" onClick={() => choose("idle")} className="gloss-soft mt-3 min-h-11 w-full rounded-xl bg-surface text-sm font-semibold text-accent active:scale-95">
+            Show the reminder again
           </button>
-          <button type="button" onClick={() => setState("snoozed")} className="gloss-soft min-h-11 rounded-xl bg-surface text-muted-foreground transition-colors hover:text-foreground active:scale-95">
-            Remind me in 15
-          </button>
-        </div>
-      ) : (
-        <button type="button" onClick={() => setState("idle")} className="gloss-soft mt-3 min-h-11 w-full rounded-xl bg-surface text-sm font-semibold text-accent active:scale-95">
-          Show the reminder again
-        </button>
-      )}
+        )}
+      </div>
     </div>
   );
 }
@@ -466,7 +480,19 @@ function QuickActions() {
   const hold = useRef<ReturnType<typeof setTimeout>>(undefined);
   const held = useRef(false);
   const menuId = useId();
+  const iconButton = useRef<HTMLButtonElement>(null);
   useEffect(() => () => clearTimeout(hold.current), []);
+  // Escape closes the menu and puts focus back on the icon.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      iconButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     // A small Home Screen: it fills the card, so the menu has room to open above the icon.
@@ -478,6 +504,7 @@ function QuickActions() {
         Tap or press on the icon
       </span>
       <button
+        ref={iconButton}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}

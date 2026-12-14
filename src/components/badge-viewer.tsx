@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { Rotate3d, X } from "lucide-react";
+import { Pause, Play, Rotate3d, X } from "lucide-react";
 import { Sticker } from "@/components/sticker";
 
 const loadBadge3D = () => import("@/components/badge-3d");
@@ -18,6 +18,7 @@ export function useBadgeViewer() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [item, setItem] = useState<ViewerItem | null>(null);
   const [open, setOpen] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   // Whether the last input was a pointer (tap or click) rather than the keyboard.
   const byPointer = useRef(false);
@@ -89,13 +90,25 @@ export function useBadgeViewer() {
                 </div>
               }
             >
-              <Badge3D key={item.name} name={item.name} label={item.title} active={open} />
+              <Badge3D key={item.name} name={item.name} label={item.title} active={open} paused={paused} />
             </Suspense>
           </div>
           <p className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground">
             <Rotate3d className="size-4 text-accent" aria-hidden="true" />
             Drag to spin it. Flick it for speed.
           </p>
+          {/* WCAG 2.2.2: the slow turn loops, so it needs a way to stop. With Reduce Motion it never turns on its own. */}
+          <div className="mt-3 flex justify-center motion-reduce:hidden">
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-pressed={paused}
+              className="gloss-soft inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-raised px-4 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+              {paused ? "Play spin" : "Pause spin"}
+            </button>
+          </div>
         </div>
       )}
     </dialog>

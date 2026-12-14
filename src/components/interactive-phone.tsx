@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Footprints, MousePointerClick, Square } from "lucide-react";
 import { phoneFrame, ScreenStack, type Screen } from "@/components/phone-screen";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,15 @@ export function InteractivePhone({ onWalkingChange }: { onWalkingChange?: (walki
   const [warm, setWarm] = useState(false);
   const [walking, setWalking] = useState(false);
   const [touched, setTouched] = useState(false);
+  // "End walk" disappears with the walk card, so focus moves back to the Start button.
+  const startButton = useRef<HTMLButtonElement>(null);
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (!walking && refocus.current) {
+      refocus.current = false;
+      startButton.current?.focus();
+    }
+  }, [walking]);
 
   // Also fetch the other screens once the page has loaded and the browser is idle, so the first
   // tap switches at once. This never competes with the first paint.
@@ -49,6 +58,7 @@ export function InteractivePhone({ onWalkingChange }: { onWalkingChange?: (walki
     onWalkingChange?.(true);
   };
   const endWalk = () => {
+    refocus.current = true;
     setWalking(false);
     onWalkingChange?.(false);
   };
@@ -69,6 +79,7 @@ export function InteractivePhone({ onWalkingChange }: { onWalkingChange?: (walki
         )}
         {!walking && (
           <button
+            ref={startButton}
             type="button"
             onClick={startWalk}
             aria-label="Start a walk"
