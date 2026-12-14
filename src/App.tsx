@@ -7,12 +7,14 @@ import { Badges } from "@/sections/badges";
 import { Faq } from "@/sections/faq";
 import { FinalCta, Footer } from "@/sections/cta";
 import { Privacy } from "@/pages/privacy";
+import { Support } from "@/pages/support";
 
-export type Page = "home" | "privacy";
+export type Page = "home" | "privacy" | "support";
 
 /** Picks the page from a URL path. Shared by the client entry and the prerender. */
 export function pageFor(pathname: string): Page {
-  return pathname.replace(/\.html$/, "").replace(/\/$/, "") === "/privacy" ? "privacy" : "home";
+  const path = pathname.replace(/\.html$/, "").replace(/\/$/, "");
+  return path === "/privacy" ? "privacy" : path === "/support" ? "support" : "home";
 }
 
 export function App({ page = "home" }: { page?: Page }) {
@@ -29,6 +31,8 @@ export function App({ page = "home" }: { page?: Page }) {
       <main id="main" tabIndex={-1} className="outline-none">
         {page === "privacy" ? (
           <Privacy />
+        ) : page === "support" ? (
+          <Support />
         ) : (
           <>
             <Hero />

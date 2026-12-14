@@ -27,7 +27,7 @@
           document
             .querySelector('meta[name="theme-color"]')
             .setAttribute("content", "#0c0d10");
-        if (/^\/privacy/.test(location.pathname)) return;
+        if (/^\/(privacy|support)/.test(location.pathname)) return;
         var l = document.createElement("link");
         l.rel = "preload";
         l.as = "image";

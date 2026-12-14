@@ -31,6 +31,7 @@ const footerColumns: { title: string; links: { label: string; href: string; exte
       { label: "Tour", href: "#tour" },
       { label: "Badges", href: "#badges" },
       { label: "FAQ", href: "#faq" },
+      { label: "Support", href: "/support" },
       { label: "Privacy", href: "/privacy" },
     ],
   },

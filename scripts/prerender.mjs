@@ -17,22 +17,30 @@ template = template.replace(/\s*<meta name="apple-itunes-app" content="app-id=(%
 await writeFile(htmlPath, template.replace("<!--app-html-->", render("home")));
 console.log("Prerendered dist/index.html");
 
-// /privacy (Vercel's cleanUrls serves privacy.html there): same shell, its own title, description and URLs.
-const privacy = {
-  title: "Privacy policy: Striding",
-  description: "How Striding handles your data: no account, no ads or tracking, and your walks stay on your devices and in your own iCloud.",
+// Other pages (Vercel's cleanUrls serves privacy.html at /privacy): same shell, their own title, description and URLs.
+const pages = {
+  privacy: {
+    title: "Privacy policy: Striding",
+    description: "How Striding handles your data: no account, no ads or tracking, and your walks stay on your devices and in your own iCloud.",
+  },
+  support: {
+    title: "Support: Striding",
+    description: "Quick fixes for steps, routes, reminders, and iCloud sync in Striding, and how to get in touch.",
+  },
 };
-let privacyHtml = template
-  .replace(/<title>[^<]*<\/title>/, `<title>${privacy.title}</title>`)
-  .replace(/(<meta\s+name="description"\s+content=")[^"]*"/, `$1${privacy.description}"`)
-  .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${privacy.title}"`)
-  .replace(/(<meta\s+property="og:description"\s+content=")[^"]*"/, `$1${privacy.description}"`)
-  .replace(/(<link rel="canonical" href="[^"]*?)\/"/, '$1/privacy"')
-  .replace(/(<meta property="og:url" content="[^"]*?)\/"/, '$1/privacy"')
-  .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
-  .replace("<!--app-html-->", render("privacy"));
-await writeFile(path.join(root, "dist/privacy.html"), privacyHtml);
-console.log("Prerendered dist/privacy.html");
+for (const [page, meta] of Object.entries(pages)) {
+  const html = template
+    .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*"/, `$1${meta.description}"`)
+    .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${meta.title}"`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*"/, `$1${meta.description}"`)
+    .replace(/(<link rel="canonical" href="[^"]*?)\/"/, `$1/${page}"`)
+    .replace(/(<meta property="og:url" content="[^"]*?)\/"/, `$1/${page}"`)
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
+    .replace("<!--app-html-->", render(page));
+  await writeFile(path.join(root, `dist/${page}.html`), html);
+  console.log(`Prerendered dist/${page}.html`);
+}
 
 await rm(path.join(root, "dist-ssr"), { recursive: true, force: true });
 
