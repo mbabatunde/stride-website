@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
  * Shoe prints walking up an S-curve behind the hero phone: in from the lower left, behind the
@@ -65,12 +65,24 @@ function Print({ left }: { left: boolean }) {
  * the animation on the compositor (animating SVG groups would repaint on the main thread every frame).
  */
 export function Footsteps({ paused }: { paused: boolean }) {
+  // The loop also pauses while the trail is scrolled out of view, so it costs nothing off-screen.
+  const trail = useRef<HTMLDivElement>(null);
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const el = trail.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
+      ref={trail}
       aria-hidden="true"
       className="footsteps pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[118%] -translate-x-1/2 -translate-y-1/2 text-accent"
       style={{ aspectRatio: `${W} / ${H}` }}
-      data-paused={paused || undefined}
+      data-paused={paused || offscreen || undefined}
     >
       {steps.map((step, i) => (
         <div

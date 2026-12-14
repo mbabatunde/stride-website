@@ -31,12 +31,15 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300",
-        scrolled && "bg-background/80 shadow-[0_1px_0_var(--border)] backdrop-blur-xl backdrop-saturate-150",
-      )}
-    >
+    <header className="sticky top-0 z-40">
+      {/* The frosted bar is always there and only fades in, so the blur itself is never animated. */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0 -z-10 bg-background/80 opacity-0 shadow-[0_1px_0_var(--border)] backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300",
+          scrolled && "opacity-100",
+        )}
+      />
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href={onHome ? "#top" : "/"}
